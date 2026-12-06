@@ -1,0 +1,545 @@
+{
+ "shared": {
+  "factor": [
+   1.3583948120185338,
+   2.0889255611376294,
+   3.2
+  ],
+  "spot": {
+   "studies": [
+    {
+     "study": "Groh 2020",
+     "year": 2020,
+     "era": "before",
+     "net": 32.0,
+     "models": "face swaps",
+     "url": "https://arxiv.org/pdf/2105.06496"
+    },
+    {
+     "study": "K\u00f6bis 2020",
+     "year": 2020,
+     "era": "before",
+     "net": 15.2,
+     "models": "face swaps",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8602050/fullTextXML"
+    },
+    {
+     "study": "Cooke 2023",
+     "year": 2023,
+     "era": "before",
+     "net": 1.4,
+     "models": "AI video tools from before 2024",
+     "url": "https://arxiv.org/abs/2403.16760"
+    },
+    {
+     "study": "Sarfraz 2025",
+     "year": 2025,
+     "era": "text to video",
+     "net": 20.0,
+     "models": "Veo 3, LTX Video, Wan VACE",
+     "url": "https://arxiv.org/abs/2611.01990"
+    },
+    {
+     "study": "Shi 2025",
+     "year": 2025,
+     "era": "text to video",
+     "net": 32.8,
+     "models": "Veo 3.1",
+     "url": "https://arxiv.org/html/2602.03374"
+    },
+    {
+     "study": "Runway 2026",
+     "year": 2026,
+     "era": "text to video",
+     "net": 14.1,
+     "models": "Runway Gen-4.5",
+     "url": "https://runway.com/research/theturingreel"
+    },
+    {
+     "study": "Davodi 2026",
+     "year": 2026,
+     "era": "text to video",
+     "net": 28.5,
+     "models": "Sora 2, Veo 3.1, Seedance Pro 1",
+     "url": "https://hfarid.org/downloads/publications/cvprw26a.pdf"
+    },
+    {
+     "study": "DF26 2026",
+     "year": 2026,
+     "era": "text to video",
+     "net": 28.6,
+     "models": "seven generators",
+     "url": "https://arxiv.org/html/2609.07369v1"
+    },
+    {
+     "study": "RA-Bench 2026",
+     "year": 2026,
+     "era": "text to video",
+     "net": 37.5,
+     "models": "nine generators",
+     "url": "https://arxiv.org/html/2608.14391v2"
+    }
+   ],
+   "mid": 0.28550000000000003,
+   "low": 0.141,
+   "high": 0.375,
+   "old": [
+    1.4,
+    32.0
+   ],
+   "slope": 1.1133187772924862,
+   "slope_range": [
+    -1.1652710280373304,
+    7.894838709674442
+   ],
+   "first": 2025,
+   "hardest": [
+    {
+     "study": "Runway 2026",
+     "model": "Runway Gen-4.5",
+     "net": 14.1
+    },
+    {
+     "study": "Davodi 2026",
+     "model": "Sora 2",
+     "net": 22.0
+    },
+    {
+     "study": "DF26 2026",
+     "model": "Veo 3.1",
+     "net": 23.5
+    },
+    {
+     "study": "RA-Bench 2026",
+     "model": "Seedance 2.0",
+     "net": 17.9
+    }
+   ]
+  },
+  "label": [
+   0.14300000000000002,
+   0.33,
+   0.5
+  ],
+  "budget": 60000000,
+  "seconds": 8.076923076923077,
+  "watched": 222.04000000000002,
+  "uploads": 12000000.0,
+  "tenth": 0.1,
+  "price": {
+   "cheap": [
+    [
+     2025.5407255304585,
+     0.75,
+     "Veo 3"
+    ],
+    [
+     2025.5790554414784,
+     0.4,
+     "Veo 3 Fast"
+    ],
+    [
+     2025.6858316221767,
+     0.15,
+     "Veo 3 Fast"
+    ],
+    [
+     2025.7871321013006,
+     0.1,
+     "Sora 2"
+    ],
+    [
+     2026.2450376454483,
+     0.05,
+     "Veo 3.1 Lite"
+    ],
+    [
+     2026.6201232032854,
+     0.02,
+     "Pruna P-Video, in a third-party list of official prices"
+    ]
+   ],
+   "now": [
+    0.02,
+    0.1,
+    0.4
+   ],
+   "read": 2026.9295003422314,
+   "halving": 0.2936451388284544,
+   "slow": 2.0
+  },
+  "facts": [
+   "Viewers were never good at this. Told to look for fakes, they beat guessing by 1 to 32 points on the face swaps and AI tools of 2020 to 2023 and by 14 to 38 points on the text-to-video models of 2025 and 2026. No test of unwarned viewers of current models exists.",
+   "Platforms put their own AI label on 14% to 50% of AI posts in a 2026 audit.",
+   "So today the campaign has to be about 2.1 times the clips and views worked out above (1.4 to 3.2). Perfect realism would only take that back to 1.5.",
+   "A second of AI video with sound was first listed in July 2025 at $0.75. The cheapest listing today is $0.02; the models that have been through viewer tests cost $0.10.",
+   "Fake accounts are not scarce. TikTok removed 14.6M in the US in one quarter of 2026 and blocked 64.8M more at sign-up. Facebook acts on about 3.5B a year. The phone check for a new account is priced at $0.08 to $0.26 in a Cambridge index."
+  ],
+  "notes": [
+   "Cost counts one 8-second clip per post at $0.10 a second and nothing else: no retries, no staff, no accounts.",
+   "A viewer who spots a clip, and every view of a labelled clip, is counted as worth nothing. Studies find a label cuts belief by a quarter to a half, so this is generous to the defence.",
+   "The US is taken as 10% of worldwide uploads. No platform publishes its US uploads.",
+   "The 10% line is a judgement, not a measurement.",
+   "Future years assume prices halve every 4 months, as the cheapest listing did from July 2025 to today, or every 2 years. Neither is a forecast.",
+   "If covert clips travel a third as far as ordinary ones, as two of the report's held-out checks suggest, clips, accounts and cost all triple. Views do not."
+  ]
+ },
+ "changes": {
+  "rsi": [
+   {
+    "label": "+1 point",
+    "cards": [
+     {
+      "verdict": "Since 2025",
+      "limit": "none of the five limits",
+      "why": "Realism, price and accounts have not stood in the way since 2025. What is left is scale: about the daily posting of the largest covert operation with a published count, kept up for four years.",
+      "sure": 50,
+      "covert": "Since 2025"
+     },
+     {
+      "verdict": "Since 2025",
+      "limit": "none of the five limits",
+      "why": "Realism, price and accounts have not stood in the way since 2025. What is left is scale: 8.8 times the daily posting of the largest covert operation with a published count, kept up for four years.",
+      "sure": 90,
+      "covert": "Since 2025"
+     }
+    ],
+    "sizes": [
+     {
+      "clips_day": 478.09737235763157,
+      "views_day": 1956267.1790693963,
+      "per_adult": 0.007825068716277585,
+      "viewing": 3.524170742333626e-05,
+      "uploads": 3.98414476964693e-05,
+      "accounts": 478.09737235763157,
+      "cost": [
+       112757.42643449987,
+       563787.1321724993,
+       2255148.5286899973
+      ],
+      "posts_x": 1.155629648613018,
+      "views_x": 3.020076703453849
+     },
+     {
+      "clips_day": 3630.8134521195348,
+      "views_day": 13795393.716027876,
+      "per_adult": 0.05518157486411151,
+      "viewing": 0.000248520874005186,
+      "uploads": 0.0003025677876766279,
+      "accounts": 3630.8134521195348,
+      "cost": [
+       856313.3880152687,
+       4281566.940076344,
+       17126267.760305375
+      ],
+      "posts_x": 8.776194801408932,
+      "views_x": 21.297268401021135
+     }
+    ]
+   },
+   {
+    "label": "+5 points",
+    "cards": [
+     {
+      "verdict": "Since 2025",
+      "limit": "none of the five limits",
+      "why": "Realism, price and accounts have not stood in the way since 2025. What is left is scale: 15 times the daily posting of the largest covert operation with a published count, kept up for four years.",
+      "sure": 50,
+      "covert": "Since 2025"
+     },
+     {
+      "verdict": "2027 to 2030",
+      "limit": "cost",
+      "why": "The clips alone would cost $243M at today's price, 4.1 times what the one covert operation with a published budget spent in four years. If prices keep falling as they did in 2025 and 2026 that gap closes in 2027; if they halve every two years, in 2030. It would also be 498 times the daily posting of the largest covert operation with a published count.",
+      "sure": 90,
+      "covert": "2027 to 2034"
+     }
+    ],
+    "sizes": [
+     {
+      "clips_day": 6313.4223667056685,
+      "views_day": 24904981.026910238,
+      "per_adult": 0.09961992410764095,
+      "viewing": 0.0004486575576816832,
+      "uploads": 0.0005261185305588057,
+      "accounts": 6313.4223667056685,
+      "cost": [
+       1488996.3827938137,
+       7444981.913969069,
+       29779927.655876275
+      ],
+      "posts_x": 15.260443777808558,
+      "views_x": 38.448200636434414
+     },
+     {
+      "clips_day": 206068.51153133655,
+      "views_day": 823027372.3971151,
+      "per_adult": 3.2921094895884604,
+      "viewing": 0.014826650556604487,
+      "uploads": 0.017172375960944713,
+      "accounts": 206068.51153133655,
+      "cost": [
+       48600465.87346752,
+       243002329.3673376,
+       972009317.4693505
+      ],
+      "posts_x": 498.0970307300306,
+      "views_x": 1270.586053007225
+     }
+    ]
+   },
+   {
+    "label": "+10 points",
+    "cards": [
+     {
+      "verdict": "Since 2025",
+      "limit": "none of the five limits",
+      "why": "Realism, price and accounts have not stood in the way since 2025. What is left is scale: 101 times the daily posting of the largest covert operation with a published count, kept up for four years.",
+      "sure": 50,
+      "covert": "2027 to 2029"
+     },
+     {
+      "verdict": "Not possible",
+      "limit": "viewing and uploads",
+      "why": "Every adult would have to watch 2,994 of the campaign's clips a day. Adults watch about 222 short videos a day in all.",
+      "sure": 90,
+      "covert": "Not possible"
+     }
+    ],
+    "sizes": [
+     {
+      "clips_day": 41679.54450913131,
+      "views_day": 162845597.7887588,
+      "per_adult": 0.6513823911550353,
+      "viewing": 0.0029336263337913673,
+      "uploads": 0.0034732953757609423,
+      "accounts": 41679.54450913131,
+      "cost": [
+       9829960.266538199,
+       49149801.332691,
+       196599205.330764
+      ],
+      "posts_x": 100.74541329921453,
+      "views_x": 251.40032067388677
+     },
+     {
+      "clips_day": 158461208.65842596,
+      "views_day": 748513817146.397,
+      "per_adult": 2994.055268585588,
+      "viewing": 13.48430583942347,
+      "uploads": 13.205100721535496,
+      "accounts": 158461208.65842596,
+      "cost": [
+       37372466595.90262,
+       186862332979.5131,
+       747449331918.0524
+      ],
+      "posts_x": 383023.37864293816,
+      "views_x": 1155552.3527479048
+     }
+    ]
+   },
+   {
+    "label": "+20 points",
+    "cards": [
+     {
+      "verdict": "Out of reach",
+      "limit": "viewing and uploads",
+      "why": "One in every 6 short videos Americans watch would have to be the campaign's, every day for four years.",
+      "sure": 50,
+      "covert": "Out of reach"
+     },
+     {
+      "verdict": "No amount",
+      "limit": "the ceiling on opinion",
+      "why": "Only 65% of the model's runs get there, however many clips are posted. Opinion reaches its ceiling first.",
+      "sure": 90,
+      "covert": "No amount"
+     }
+    ],
+    "sizes": [
+     {
+      "clips_day": 2462359.9318876304,
+      "views_day": 9423624705.220991,
+      "per_adult": 37.694498820883965,
+      "viewing": 0.1697644515442441,
+      "uploads": 0.20519666099063585,
+      "accounts": 2462359.9318876304,
+      "cost": [
+       580738119.320575,
+       2903690596.6028748,
+       11614762386.411499
+      ],
+      "posts_x": 5951.875721076958,
+      "views_x": 14548.150548571091
+     },
+     null
+    ]
+   },
+   {
+    "label": "A majority (+34)",
+    "cards": [
+     {
+      "verdict": "No amount",
+      "limit": "the ceiling on opinion",
+      "why": "Only 28% of the model's runs get there, however many clips are posted. Opinion reaches its ceiling first.",
+      "sure": 50,
+      "covert": "No amount"
+     },
+     {
+      "verdict": "No amount",
+      "limit": "the ceiling on opinion",
+      "why": "Only 28% of the model's runs get there, however many clips are posted. Opinion reaches its ceiling first.",
+      "sure": 90,
+      "covert": "No amount"
+     }
+    ],
+    "sizes": [
+     null,
+     null
+    ]
+   }
+  ],
+  "drift": [
+   {
+    "label": "0.1 points",
+    "cards": [
+     {
+      "verdict": "Since 2025",
+      "limit": "none of the five limits",
+      "why": "Realism, price and accounts have not stood in the way since 2025. What is left is scale: 9.1 times the daily posting of the largest covert operation with a published count, kept up for four years.",
+      "sure": 50,
+      "covert": "Since 2025"
+     },
+     {
+      "verdict": "Since 2025",
+      "limit": "none of the five limits",
+      "why": "Realism, price and accounts have not stood in the way since 2025. What is left is scale: 44 times the daily posting of the largest covert operation with a published count, kept up for four years.",
+      "sure": 90,
+      "covert": "2027"
+     }
+    ],
+    "sizes": [
+     {
+      "clips_day": 3778.754755568249,
+      "views_day": 17142928.50259683,
+      "per_adult": 0.06857171401038732,
+      "viewing": 0.00030882595032601025,
+      "uploads": 0.0003148962296306874,
+      "accounts": 3778.754755568249,
+      "cost": [
+       891204.7754286347,
+       4456023.8771431735,
+       17824095.508572694
+      ],
+      "posts_x": 9.133790066316395,
+      "views_x": 26.465177943789993
+     },
+     {
+      "clips_day": 18375.139992634256,
+      "views_day": 64827371.68513327,
+      "per_adult": 0.25930948674053306,
+      "viewing": 0.0011678503276010316,
+      "uploads": 0.0015312616660528547,
+      "accounts": 18375.139992634256,
+      "cost": [
+       4333706.093647433,
+       21668530.468237165,
+       86674121.87294866
+      ],
+      "posts_x": 44.41533838219594,
+      "views_x": 100.08021249201231
+     }
+    ]
+   },
+   {
+    "label": "1 point",
+    "cards": [
+     {
+      "verdict": "2027 to 2028",
+      "limit": "cost",
+      "why": "The clips alone would cost $106M at today's price, 1.8 times what the one covert operation with a published budget spent in four years. If prices keep falling as they did in 2025 and 2026 that gap closes in 2027; if they halve every two years, in 2028. It would also be 217 times the daily posting of the largest covert operation with a published count.",
+      "sure": 50,
+      "covert": "2027 to 2031"
+     },
+     {
+      "verdict": "2028 to 2035",
+      "limit": "cost",
+      "why": "The clips alone would cost $1.36B at today's price, 23 times what the one covert operation with a published budget spent in four years. If prices keep falling as they did in 2025 and 2026 that gap closes in 2028; if they halve every two years, in 2035. It would also be 2,793 times the daily posting of the largest covert operation with a published count. At 10% of everything uploaded in the US, it is also close to the line past which this is treated as out of reach.",
+      "sure": 90,
+      "covert": "Out of reach"
+     }
+    ],
+    "sizes": [
+     {
+      "clips_day": 89830.15209125332,
+      "views_day": 363230489.96523577,
+      "per_adult": 1.452921959860943,
+      "viewing": 0.00654351450126528,
+      "uploads": 0.007485846007604443,
+      "accounts": 89830.15209125332,
+      "cost": [
+       21186095.870137125,
+       105930479.35068564,
+       423721917.40274256
+      ],
+      "posts_x": 217.13231048342945,
+      "views_x": 560.753639617864
+     },
+     {
+      "clips_day": 1155527.024976704,
+      "views_day": 4500252340.526616,
+      "per_adult": 18.001009362106466,
+      "viewing": 0.08107102036617936,
+      "uploads": 0.09629391874805866,
+      "accounts": 1155527.024976704,
+      "cost": [
+       272526604.5060442,
+       1362633022.530221,
+       5450532090.120884
+      ],
+      "posts_x": 2793.073894657976,
+      "views_x": 6947.469854170651
+     }
+    ]
+   },
+   {
+    "label": "5 points",
+    "cards": [
+     {
+      "verdict": "Not possible",
+      "limit": "viewing and uploads",
+      "why": "Every adult would have to watch 972 of the campaign's clips a day. Adults watch about 222 short videos a day in all.",
+      "sure": 50,
+      "covert": "Not possible"
+     },
+     {
+      "verdict": "No amount",
+      "limit": "the ceiling on opinion",
+      "why": "Only 65% of the model's runs get there, however many clips are posted. Opinion reaches its ceiling first.",
+      "sure": 90,
+      "covert": "No amount"
+     }
+    ],
+    "sizes": [
+     {
+      "clips_day": 55334996.55558172,
+      "views_day": 242930496702.4735,
+      "per_adult": 971.721986809894,
+      "viewing": 4.376337537425211,
+      "uploads": 4.611249712965143,
+      "accounts": 55334996.55558172,
+      "cost": [
+       13050546110.72412,
+       65252730553.6206,
+       261010922214.4824
+      ],
+      "posts_x": 133752.59167434895,
+      "views_x": 375035.03688009595
+     },
+     null
+    ]
+   }
+  ]
+ }
+}

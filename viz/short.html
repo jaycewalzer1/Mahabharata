@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Clips to move a country, worked backwards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=block">
+<style>
+/* One frame of a 1080 x 1920 video. Nothing here moves on its own: seek(t) sets every style from the time, so a frame can be captured at any t. */
+:root {
+  --bg: #07090f; --panel: #0c1019; --rule: #1b2232; --ink: #e8ecf4; --ink2: #a4aec3; --ink3: #6f7a93;
+  --warm: #e2692b; --hot: #ffc98a; --teal: #0fa68f; --violet: #b84ddb;
+  --display: "Archivo", "Arial Narrow", sans-serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink); font: 400 28px/1.35 var(--body); }
+.mono { font: 500 19px/1.3 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+#eyebrow { position: absolute; left: 56px; top: 40px; color: var(--ink3); }
+
+/* the map: the run on screen, four years of it */
+#map { position: absolute; left: 0; top: 78px; width: 1080px; height: 604px; background: #03040a; }
+#gl { display: block; width: 1080px; height: 604px; }
+#map::after { content: ""; position: absolute; inset: auto 0 0 0; height: 250px; background: linear-gradient(to bottom, rgba(7,9,15,0), rgba(7,9,15,.94) 78%); }
+#keys { position: absolute; left: 56px; top: 22px; display: flex; gap: 26px; color: var(--ink2); z-index: 1; }
+#keys i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 9px; }
+#clock { position: absolute; right: 40px; top: 16px; text-align: right; z-index: 1; }
+#clock b { display: block; font: 700 62px/1 var(--display); font-stretch: 70%; font-variant-numeric: tabular-nums; }
+#clock span { color: var(--ink2); }
+#favor { position: absolute; left: 56px; bottom: 62px; z-index: 1; }
+#favor span { display: block; color: var(--ink2); margin-bottom: 4px; }
+#favor b { font: 700 104px/.95 var(--display); font-stretch: 70%; font-variant-numeric: tabular-nums; }
+#favor em { font: 400 27px/1 var(--body); font-style: normal; color: var(--ink2); margin-left: 16px; }
+#sofar { position: absolute; right: 40px; bottom: 70px; text-align: right; color: var(--ink2); z-index: 1; font-variant-numeric: tabular-nums; }
+#sofar b { display: block; font: 700 40px/1.1 var(--display); font-stretch: 76%; color: var(--ink); letter-spacing: 0; text-transform: none; }
+#track { position: absolute; left: 56px; right: 40px; bottom: 22px; height: 26px; z-index: 1; }
+#track .rail { position: absolute; left: 0; right: 0; top: 10px; height: 6px; background: var(--rule); border-radius: 3px; }
+#track .fill { position: absolute; left: 0; top: 10px; height: 6px; background: var(--violet); border-radius: 3px; }
+#track .end { position: absolute; right: 0; top: 2px; width: 2px; height: 22px; background: var(--ink); }
+
+/* the card: one step of the chain at a time */
+#card, #hook, #verdict { position: absolute; left: 56px; top: 706px; width: 884px; height: 516px; }
+.step { position: absolute; inset: 0; }
+.step > * { position: absolute; left: 0; right: 0; will-change: opacity, transform; }
+.step header { top: 0; display: flex; align-items: center; gap: 18px; }
+.step header span { font: 500 24px/1 var(--mono); color: var(--bg); background: var(--ink); border-radius: 3px; padding: 7px 11px 6px; }
+.step h2 { font: 700 54px/1 var(--display); font-stretch: 76%; letter-spacing: -.005em; }
+.step .say { top: 74px; font: 400 29px/1.32 var(--body); color: var(--ink2); white-space: nowrap; }
+.eq { transform-origin: left center; white-space: nowrap; }
+.eq.sym { font-size: 40px; }
+.eq.num { font-size: 35px; color: var(--ink2); }
+.eq mjx-container { margin: 0 !important; }
+.res { display: flex; align-items: baseline; gap: 18px; }
+.res b { white-space: nowrap; font: 700 80px/1 var(--display); font-stretch: 72%; color: var(--hot); font-variant-numeric: tabular-nums; }
+.res span { font: 400 29px/1.25 var(--body); color: var(--ink2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.two div span { display: block; color: var(--ink2); margin-bottom: 4px; }
+.two div b { font: 700 72px/1 var(--display); font-stretch: 72%; color: var(--hot); font-variant-numeric: tabular-nums; }
+.two div em { font: 400 26px/1.2 var(--body); font-style: normal; color: var(--ink2); margin-left: 10px; }
+.src { display: flex; gap: 24px; font: 400 23px/1.3 var(--body); color: var(--ink2); transform-origin: left center; }
+.src span { white-space: nowrap; }
+.src i { font: 500 17px/1 var(--mono); font-style: normal; letter-spacing: .1em; padding: 4px 7px 3px; border-radius: 3px; margin-right: 9px; position: relative; top: -2px; border: 1.5px solid var(--teal); color: var(--ink); }
+.src i.assumed { border-color: var(--ink3); border-style: dashed; }
+.src i.simulated { border-color: var(--violet); }
+#grid { display: block; }
+.gridcap { display: flex; justify-content: space-between; color: var(--ink2); font: 400 24px/1.3 var(--body); }
+.gridcap b { color: var(--ink); font-weight: 600; }
+.gloss { font: 400 24px/1.3 var(--body); color: var(--ink2); white-space: nowrap; }
+.bars { display: grid; gap: 12px; }
+.bars div { display: flex; align-items: center; gap: 14px; height: 34px; font: 400 25px/1 var(--body); color: var(--ink2); white-space: nowrap; }
+.bars i { display: block; height: 28px; border-radius: 0 4px 4px 0; background: var(--ink2); flex: none; }
+.bars .line i { background: none; border: 1.5px dashed var(--ink2); border-left: 0; }
+.bars b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* the hook and the answer */
+#hook { display: flex; flex-direction: column; align-items: flex-start; }
+#hook p { font: 700 70px/1.04 var(--display); font-stretch: 76%; letter-spacing: -.01em; text-wrap: balance; }
+#hook p.q { color: var(--hot); margin-top: 30px; }
+#hook p.q + p.q { margin-top: 12px; }
+#hook small { color: var(--ink2); margin-top: 34px; }
+#verdict > * { position: absolute; left: 0; right: 0; }
+#verdict .lead { top: 0; color: var(--ink2); }
+#verdict .ans { display: grid; grid-template-columns: 172px 1fr; align-items: start; column-gap: 22px; }
+#verdict .ans .sure { font: 500 20px/1 var(--mono); letter-spacing: .1em; color: var(--bg); background: var(--ink); border-radius: 3px; padding: 9px 10px 8px; text-align: center; margin-top: 12px; }
+#verdict .ans b { display: block; font: 700 84px/.98 var(--display); font-stretch: 72%; color: var(--hot); font-variant-numeric: tabular-nums; }
+#verdict .ans span { display: block; font: 400 27px/1.3 var(--body); color: var(--ink2); margin-top: 6px; }
+#verdict .by { font: 600 34px/1.2 var(--display); font-stretch: 84%; }
+#foot { position: absolute; left: 56px; top: 1606px; width: 960px; color: var(--ink2); font-size: 17px; line-height: 1.6; white-space: nowrap; }
+
+/* the ladder: every finished step stays on screen */
+#ladder { position: absolute; left: 56px; top: 1236px; width: 884px; }
+#ladder .head { display: flex; justify-content: flex-end; gap: 0; color: var(--ink3); height: 26px; font-size: 16px; }
+#ladder .head span { width: 150px; text-align: right; }
+#ladder .row { display: flex; align-items: baseline; height: 36px; border-top: 1px solid var(--rule); font: 400 24px/35px var(--body); color: var(--ink2); will-change: opacity, transform; }
+#ladder .row i { font: 500 18px/1 var(--mono); font-style: normal; color: var(--ink3); width: 34px; }
+#ladder .row span { flex: 1; white-space: nowrap; }
+#ladder .row b { font: 600 25px/35px var(--display); font-stretch: 84%; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+#ladder .row b.col { width: 150px; }
+#ladder .row.now b { color: var(--hot); }
+#err { display: none; }
+</style></head>
+<body>
+<div id="stage">
+  <div id="eyebrow" class="mono">Simulation, not footage &middot; one typical run of the model</div>
+  <div id="map">
+    <canvas id="gl" width="1080" height="604"></canvas>
+    <div id="keys" class="mono"><span><i style="background:var(--warm)"></i>saw a clip that day</span><span><i style="background:var(--violet)"></i>opinion moved</span></div>
+    <div id="clock"><b id="clock-main">DAY 0</b><span class="mono" id="clock-sub">before the first clip</span></div>
+    <div id="favor"><span class="mono">Favor building it</span><b id="favor-v"></b><em id="favor-of"></em></div>
+    <div id="sofar" class="mono"><b id="sofar-clips"></b><span id="sofar-views"></span></div>
+    <div id="track"><div class="rail"></div><div class="fill" id="fill"></div><div class="end"></div></div>
+  </div>
+  <div id="hook"></div>
+  <div id="card"></div>
+  <div id="verdict"></div>
+  <div id="ladder"></div>
+  <div id="foot" class="mono"></div>
+  <div id="err"></div>
+</div>
+<script>
+const D = __DATA__;
+const FACTS = __FACTS__;
+const TRACTS = "__TRACTS__";
+const MAP = "data:image/jpeg;base64,__MAP__";
+const $ = id => document.getElementById(id);
+
+/* ---------- numbers, formatted as on the page ---------- */
+const pow10 = k => '10' + String(k).replace(/./g, ch => ch === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[ch]);
+function fmt(n) {
+  const a = Math.abs(n);
+  if (a >= 1e12) return +(n / 1e12).toPrecision(3) + ' trillion';
+  if (a >= 1e9) return +(n / 1e9).toPrecision(3) + 'B';
+  if (a >= 1e6) return (n / 1e6).toPrecision(3).replace(/\.0+$/, '') + 'M';
+  if (a >= 1e4) return (n / 1e3).toPrecision(3).replace(/\.0+$/, '') + 'k';
+  return Math.round(n).toLocaleString('en-US');
+}
+const sig = (x, n = 3) => (+x.toPrecision(n)).toLocaleString('en-US', { maximumSignificantDigits: n });
+const usd = x => '$' + fmt(x);
+function at(grid, arr, x) {   // value of a series at time x, on a grid that starts just after zero
+  if (x <= grid[0]) return arr[0] * Math.max(x, 0) / grid[0];
+  let lo = 0, hi = grid.length - 1;
+  if (x >= grid[hi]) return arr[hi];
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (grid[mid] <= x) lo = mid; else hi = mid; }
+  return arr[lo] + (arr[hi] - arr[lo]) * (x - grid[lo]) / (grid[hi] - grid[lo]);
+}
+
+/* ---------- the chain, worked out exactly as the page's math panel does ---------- */
+const sc = D.rsi.scenarios.find(s => s.start), hp = D.rsi.hp, K = D.rsi.clip, P = D.P, days = D.rsi.days, T = days.length, G = sc.G, base = D.rsi.base;
+const e = hp.shift_pp, a = hp.attention, rho = hp.persist, h = hp.half_life / 24, H = hp.slow_days, m = hp.sat_pp, c = hp.conc;
+const L = c * m * (Math.pow(1 - G / m, -1 / c) - 1), W = L / (e * a), kf = Math.pow(0.5, 1 / h), ks = Math.pow(0.5, 1 / H);
+const F = (1 - Math.pow(kf, T)) / (1 - kf), F2 = (1 - Math.pow(ks, T)) / (1 - ks), xbar = W / ((1 - rho) * F + rho * F2), vu = xbar * P * T;
+const WH = D.when, now = sc.when.sizes, spot = WH.spot.mid, lab = WH.label[1], factor = WH.factor[1], price = WH.price.now[1], secs = WH.seconds;
+const need = sc.need, runs = D.math.kept * D.math.need.rsi.reps;
+{ let sum = 0; sc.cum = sc.va.map(v => sum += v); }
+$('favor-of').textContent = `of the ${base + G}% wanted`;
+
+/* ---------- the script of the video ---------- */
+const hot = s => '\\textcolor{#ffc98a}{' + s + '}';
+const tx = s => String(s).replace(/,/g, '{,}').replace(/\$/g, '\\$').replace(/ ?([A-Za-z]+)$/, '\\text{$1}');   // a formatted number, for TeX
+const chip = (kind, tag, text) => `<span><i class="${kind}">${tag}</i>${text}</span>`;
+const two = (x, y, unit) => `<div class="two"><div><span class="mono">50% sure</span><b>${x}</b><em>${unit}</em></div><div><span class="mono">90% sure</span><b>${y}</b><em>${unit}</em></div></div>`;
+const STEPS = [
+  { title: 'The change wanted', dur: 3.8, say: 'Start from the result and work backwards.',
+    sym: `${hot('G')} = ${base + G}\\% - ${base}\\%`,
+    res: [G + ' points', `in four years, among ${fmt(P)} people online`],
+    src: chip('', 'POLL', `${base}% in favor: 2,000 US adults, 2025`),
+    row: ['The change wanted', G + ' points'] },
+  { title: 'Undo the ceiling', dur: 5.4, say: 'People only move so far, so the push must be bigger than the change.',
+    sym: `L = c\\,m\\left[\\Bigl(1-\\frac{${hot('G')}}{m}\\Bigr)^{-1/c}-1\\right]`,
+    num: `= ${sig(c)} \\times ${sig(m)}\\left[\\Bigl(1-\\frac{${hot(G)}}{${sig(m)}}\\Bigr)^{-1/${sig(c)}}-1\\right]`,
+    res: [sig(L) + ' points', 'of push, before the ceiling'],
+    src: chip('assumed', 'ASSUMED', `m = ${sig(m)}, from the poll`) + chip('', 'ONE STUDY', `c = ${sig(c, 2)}, how unevenly views fall`),
+    row: ['Push before the ceiling', sig(L) + ' points'] },
+  { title: 'Undo the persuasion', dur: 4.8, say: 'How many views must still be working on the last day.',
+    sym: `W = \\frac{${hot('L')}}{e\\,a}`,
+    num: `= \\frac{${hot(sig(L))}}{${sig(e)} \\times ${sig(a)}}`,
+    res: [sig(W) + ' views', 'per person, still working on the last day'],
+    src: chip('', '4 STUDIES', `e = ${sig(e)} points a full viewing`) + chip('assumed', 'ASSUMED', `a = ${sig(a)} for a view in a feed`),
+    row: ['Views still working, per person', sig(W)] },
+  { title: 'Undo the fading', dur: 5.6, say: `A nudge fades, so the views must keep coming: one every ${Math.round(1 / xbar)} days each.`,
+    sym: `\\bar x = \\frac{${hot('W')}}{(1-\\rho)\\,F_h+\\rho\\,F_H}\\qquad F_h = \\frac{1-2^{-T/h}}{1-2^{-1/h}}`,
+    num: `= \\frac{${hot(sig(W))}}{${sig(1 - rho)} \\times ${sig(F)} + ${sig(rho)} \\times ${sig(F2)}}`,
+    res: [sig(xbar) + ' views', 'per person, per day'],
+    src: chip('', 'STUDIES', `h = ${sig(h, 2)} days`) + chip('assumed', 'ASSUMED', `${Math.round(100 * rho)}% lingers, H = ${sig(H)} days`),
+    row: ['Views a day, per person', sig(xbar)] },
+  { title: 'Count the views', dur: 4.6, say: 'Per person per day, times people, times days.',
+    sym: `\\text{views} = \\frac{${hot('\\bar x')}\\,P\\,T}{u}`,
+    num: `= \\frac{${hot(sig(xbar))} \\times ${tx(fmt(P))} \\times ${tx(T.toLocaleString('en-US'))}}{${sig(K.u)}}`,
+    res: [fmt(vu / K.u) + ' views', 'in four years'],
+    src: chip('simulated', 'SIMULATED', `u = ${(100 * K.u).toFixed(1)}% of views carry no correction`),
+    row: ['Views, four years', fmt(vu / K.u)] },
+  { title: 'Count the clips', dur: 4.8, say: 'Divide by what the average clip collects.',
+    sym: `\\text{clips} = \\frac{${hot('\\bar x\\,P\\,T')}}{\\mu}`,
+    num: `= \\frac{${hot(tx(fmt(vu)))}}{${tx(sig(K.mu, 4))}}`,
+    res: [fmt(vu / K.mu) + ' clips', 'for this one setting of the unknowns'],
+    src: chip('simulated', 'SIMULATED', `&mu; = ${sig(K.mu, 4)} views a clip, over ${FACTS.per_draw.toLocaleString('en-US')} simulated clips`),
+    row: ['Clips, this setting', fmt(vu / K.mu)] },
+  { title: 'Every setting that fits', dur: 6.6, grid: true,
+    sym: `\\text{clips}_X = \\min\\{\\,D : p(D)\\ge X\\,\\}`,
+    gloss: `p(D): the share of the ${runs.toLocaleString('en-US')} runs that get there with D clips`,
+    two: two(fmt(need.clips[0]), fmt(need.clips[1]), 'clips'),
+    src: chip('', 'PUBLIC', 'view counts: random samples of YouTube and TikTok'),
+    row: ['Clips, all settings', fmt(need.clips[0]), fmt(need.clips[1])] },
+  { title: 'Today\u2019s size', dur: 5.8, say: 'A view of a clip that is spotted or labelled counts as zero.',
+    sym: `\\text{today} = \\frac{${hot('\\text{clips}')}}{(1-s)(1-\\ell)}`,
+    num: `= \\frac{${hot(tx(fmt(need.clips[0])))}}{(1-${spot.toFixed(2)})(1-${lab.toFixed(2)})} = ${tx(fmt(need.clips[0] * factor))}`,
+    two: two(fmt(now[0].clips_day), fmt(now[1].clips_day), 'clips a day'),
+    src: chip('', WH.spot.studies.length + ' TESTS', `s = ${spot.toFixed(2)} spot it`) + chip('', 'AUDIT', `&#8467; = ${lab.toFixed(2)} get labelled`),
+    row: ['Clips a day, today', fmt(now[0].clips_day), fmt(now[1].clips_day)] },
+  { title: 'The cost', dur: 6.0, say: `One ${Math.round(secs)}-second clip per post, at a listed price.`,
+    sym: `\\text{cost} = ${hot('\\text{clips}')} \\times ${Math.round(secs)}\\,\\text{s} \\times \\$${price.toFixed(2)}`,
+    bars: [['50% sure', now[0].cost[1], ''], ['the one covert operation with a published budget', WH.budget, 'line'], [`90% sure: ${(now[1].cost[1] / WH.budget).toFixed(1)} times that budget`, now[1].cost[1], '']],
+    src: chip('', 'PUBLIC', 'listed prices, 2025 and 2026') + chip('', 'PUBLIC', 'budget: US Senate report'),
+    row: ['Cost of the clips', usd(now[0].cost[1]), usd(now[1].cost[1])] },
+];
+const HOOK = 3.6, OUT = 7.4;
+let t0 = HOOK; for (const s of STEPS) { s.t0 = t0; t0 += s.dur; s.t1 = t0; }
+const END = t0, DURATION = END + OUT;
+
+/* ---------- build the page ---------- */
+$('hook').innerHTML = `<p>${base}% of US adults favor building AI that improves itself.</p>
+  <p class="q">How many AI clips would make it ${base + G}%?</p><p class="q">And when could it be done?</p>
+  <small class="mono">Worked backwards, with every number shown</small>`;
+$('card').innerHTML = STEPS.map((s, i) => `<section class="step" id="step-${i}">
+  <header><span>${i + 1}</span><h2>${s.title}</h2></header>
+  ${s.say ? `<p class="say">${s.say}</p>` : ''}
+  ${s.grid ? `<div class="part" data-k="grid"><canvas id="grid" width="884" height="116"></canvas><div class="gridcap"><span><b>${D.math.draws.toLocaleString('en-US')}</b> settings of the unknowns</span><span id="gridcap2"><b>${D.math.kept}</b> reproduce public view counts &times; ${D.math.need.rsi.reps} plays</span></div></div>` : ''}
+  <div class="eq sym">\\( \\displaystyle ${s.sym} \\)</div>
+  ${s.num ? `<div class="eq num">\\( \\displaystyle ${s.num} \\)</div>` : ''}
+  ${s.gloss ? `<p class="gloss">${s.gloss}</p>` : ''}
+  ${s.bars ? `<div class="bars">${s.bars.map(([name, v, cls]) => `<div class="${cls}"><i data-w="${(470 * v / s.bars[2][1]).toFixed(1)}"></i><b>${usd(v)}</b>${name}</div>`).join('')}</div>` : ''}
+  ${s.res ? `<div class="res"><b>${s.res[0]}</b><span>${s.res[1]}</span></div>` : ''}
+  ${s.two || ''}
+  <div class="src">${s.src}</div>
+</section>`).join('');
+$('ladder').innerHTML = `<div class="head mono" id="lhead"><span>50% sure</span><span>90% sure</span></div>` + STEPS.map((s, i) =>
+  `<div class="row" id="row-${i}"><i>${i + 1}</i><span>${s.row[0]}</span>${s.row.length > 2 ? `<b class="col">${s.row[1]}</b><b class="col">${s.row[2]}</b>` : `<b>${s.row[1]}</b>`}</div>`).join('');
+const card50 = sc.when.cards[0], card90 = sc.when.cards[1];
+$('verdict').innerHTML = `<div class="lead mono">When could it be done?</div>
+  <div class="ans" style="top:40px"><div class="sure">50% SURE</div><div><b>${card50.verdict}</b><span>Nothing in the way but scale: ${Math.round(now[0].posts_x)} times the daily posting of the largest covert operation on record, for four years.</span></div></div>
+  <div class="ans" style="top:250px"><div class="sure">90% SURE</div><div><b>${card90.verdict}</b><span>When the clips cost less than ${usd(WH.budget)}.</span></div></div>
+  <div class="by" style="top:424px">Decided by ${card90.limit}. Not by how real the clips look.</div>`;
+$('foot').innerHTML = `A model, not a measurement &middot; ${fmt(FACTS.videos)} simulated videos &middot; ${FACTS.figures} sourced figures<br>Spread model: ${FACTS.hits} of ${FACTS.checks} held-out checks hit &middot; opinion step: no check yet`;
+
+/* place each step's parts down the card once the equations have a size */
+const parts = [], CARD = 516;
+function layout() {
+  STEPS.forEach((s, i) => {
+    const el = $('step-' + i), q = sel => el.querySelector(sel), list = [];
+    let y = 74;
+    const put = (node, gap, key) => { if (!node) return; node.style.top = y + 'px'; y += node.offsetHeight + gap; list.push([key, node]); };
+    for (const eq of el.querySelectorAll('.eq')) { const w = eq.firstElementChild.getBoundingClientRect().width; if (w > 884) eq.style.fontSize = (parseFloat(getComputedStyle(eq).fontSize) * 884 / w).toFixed(2) + 'px'; }
+    put(q('.say'), 16, 'say'); put(q('[data-k=grid]'), 14, 'grid'); put(q('.sym'), 14, 'sym'); put(q('.num'), 18, 'num'); put(q('.gloss'), 20, 'gloss'); put(q('.bars'), 18, 'bars'); put(q('.res'), 16, 'res'); put(q('.two'), 16, 'two');
+    const src = q('.src'); if (src.scrollWidth > 884) src.style.transform = `scale(${(884 / src.scrollWidth).toFixed(3)})`; src.style.top = Math.max(y, CARD - src.offsetHeight) + 'px'; list.push(['src', src]);
+    list.unshift(['head', q('header')]);
+    parts[i] = Object.fromEntries(list);
+    if (y + src.offsetHeight > CARD + 4) $('err').textContent += `step ${i + 1} is ${y + src.offsetHeight}px tall\n`;
+  });
+}
+
+/* ---------- the dots: one per census tract, as on the page ---------- */
+const raw = Uint8Array.from(atob(TRACTS), ch => ch.charCodeAt(0)), tr = new Uint16Array(raw.buffer), N = tr.length / 3;
+let seed = 20261206;
+const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const randn = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(6.283185307 * rand());
+function gamma(k) {  // shape k < 1, mean k
+  const d = k + 1 - 1 / 3, cc = 1 / Math.sqrt(9 * d);
+  for (;;) {
+    let x, v; do { x = randn(); v = 1 + cc * x; } while (v <= 0);
+    v = v * v * v; const u = rand();
+    if (u < 1 - 0.0331 * x * x * x * x || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v * Math.pow(rand(), 1 / k);
+  }
+}
+const stat = new Float32Array(N * 7);
+for (let i = 0; i < N; i++) {
+  const g = gamma(D.hp.conc) / D.hp.conc;       // this group's share of exposure, mean 1
+  stat[i * 7] = tr[i * 3] / 65535; stat[i * 7 + 1] = tr[i * 3 + 1] / 65535;
+  stat[i * 7 + 2] = Math.min(1.7, Math.max(0.65, Math.sqrt(tr[i * 3 + 2] / 4000)));
+  stat[i * 7 + 3] = g; stat[i * 7 + 4] = rand(); stat[i * 7 + 5] = rand(); stat[i * 7 + 6] = rand();
+  rand();
+}
+const canvas = $('gl'), gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true });
+const VS_BG = 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }';
+const FS_BG = 'precision mediump float; uniform sampler2D tex; varying vec2 uv; void main(){ vec3 c = texture2D(tex, uv).rgb; float l = dot(c, vec3(.299,.587,.114)); gl_FragColor = vec4(mix(vec3(l) * vec3(.6,.74,1.), c, .18) * .5 + vec3(.006,.01,.022), 1.); }';
+const VS = `
+attribute vec2 a_pos; attribute float a_size; attribute float a_g; attribute vec3 a_rnd;
+uniform float u_L, u_sat, u_scale, u_day, u_xd;
+varying vec4 v_col;
+const vec3 WARM = vec3(.886,.412,.169); const vec3 VIOLET = vec3(.722,.302,.859);
+void main(){
+  float s = (1. - exp(-a_g * u_L / u_sat));
+  float h = fract(sin(a_rnd.z * 91.7 + u_day * 37.3) * 43758.5453);
+  float hit = step(h, 1. - exp(-a_g * u_xd));
+  vec3 col = mix(WARM, VIOLET, smoothstep(0., .2, s));
+  col = mix(col, vec3(1., .84, 1.), smoothstep(.7, 1., s) * .55);
+  float alpha = max(hit * .4, s * .95);
+  if (alpha < .004) { gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
+  gl_Position = vec4(a_pos.x * 2. - 1., 1. - a_pos.y * 2., 0., 1.);
+  gl_PointSize = a_size * (1. + .35 * hit + s) * u_scale;
+  v_col = vec4(col, min(alpha, 1.));
+}`;
+const FS = 'precision mediump float; varying vec4 v_col; void main(){ float r = length(gl_PointCoord * 2. - 1.); float a = exp(-r * r * 4.5) * step(r, 1.) * v_col.a; gl_FragColor = vec4(v_col.rgb * a, a); }';
+let bg, dots, texReady = false; const U = {};
+function program(vs, fs) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p); return p;
+}
+function attrib(prog, name, size, stride, offset) {
+  const loc = gl.getAttribLocation(prog, name);
+  if (loc < 0) return;
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, offset);
+}
+function setupGL() {
+  bg = program(VS_BG, FS_BG); dots = program(VS, FS);
+  bg.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bg.buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  dots.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, dots.buf); gl.bufferData(gl.ARRAY_BUFFER, stat, gl.STATIC_DRAW);
+  for (const u of ['u_L', 'u_sat', 'u_scale', 'u_day', 'u_xd']) U[u] = gl.getUniformLocation(dots, u);
+  return new Promise((done, fail) => {
+    const tex = gl.createTexture(), img = new Image();
+    img.onload = () => {
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      texReady = true; done();
+    };
+    img.onerror = fail; img.src = MAP;
+  });
+}
+function renderMap(day) {
+  gl.viewport(0, 0, canvas.width, canvas.height); gl.disable(gl.BLEND);
+  gl.clearColor(.012, .016, .04, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  if (texReady) { gl.useProgram(bg); gl.bindBuffer(gl.ARRAY_BUFFER, bg.buf); attrib(bg, 'p', 2, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  if (day <= 0) return;
+  gl.useProgram(dots); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.bindBuffer(gl.ARRAY_BUFFER, dots.buf);
+  attrib(dots, 'a_pos', 2, 28, 0); attrib(dots, 'a_size', 1, 28, 8); attrib(dots, 'a_g', 1, 28, 12); attrib(dots, 'a_rnd', 3, 28, 16);
+  const u = { u_sat: hp.sat_pp, u_L: at(days, sc.L, day), u_scale: canvas.width / 330, u_day: Math.floor(day), u_xd: sc.x[Math.min(sc.x.length - 1, Math.max(0, Math.floor(day) - 1))] };
+  for (const k in u) gl.uniform1f(U[k], u[k]);
+  gl.drawArrays(gl.POINTS, 0, N);
+}
+
+/* ---------- the 2,000 settings, the kept ones lit ---------- */
+const kept = new Set(D.math.ids), COLS = 125, PITCH = 884 / COLS;
+function drawGrid(tau) {
+  const g = $('grid').getContext('2d'), shown = clamp((tau - 0.3) / 1.1) * D.math.draws, lit = ease((tau - 1.7) / 0.7);
+  g.clearRect(0, 0, 884, 116);
+  for (let i = 0; i < Math.min(D.math.draws, shown); i++) {
+    const on = kept.has(i);
+    g.fillStyle = on ? `rgba(15,166,143,${0.34 + 0.66 * lit})` : `rgba(164,174,195,${0.34 - 0.2 * lit})`;
+    const r = on ? 2.3 + 0.7 * lit : 2.3;
+    g.beginPath(); g.arc((i % COLS + 0.5) * PITCH, (Math.floor(i / COLS) + 0.5) * PITCH, r, 0, 6.2832); g.fill();
+  }
+  $('gridcap2').style.opacity = lit;
+}
+
+/* ---------- one frame ---------- */
+const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const span = (t, a, b) => ease((t - a) / (b - a));
+const show = (el, p, dy = 20) => { el.style.opacity = p.toFixed(3); el.style.transform = p >= 1 ? 'none' : `translateY(${((1 - p) * dy).toFixed(2)}px)`; };
+function seek(t) {
+  // the run: day 0 through the hook, then the four years across the steps
+  const day = clamp((t - HOOK) / (END - HOOK - 0.6)) * T, shift = at(days, sc.shift, day);
+  renderMap(day);
+  $('clock-main').textContent = 'DAY ' + Math.round(day).toLocaleString('en-US');
+  $('clock-sub').textContent = day <= 0 ? 'before the first clip' : 'year ' + Math.min(4, Math.floor(Math.max(day - 1, 0) / 365) + 1) + ' of 4';
+  $('favor-v').textContent = (base + shift).toFixed(1) + '%';
+  $('sofar-clips').textContent = fmt(sc.pace * day) + ' clips';
+  $('sofar-views').textContent = fmt(at(days, sc.cum, day) * P) + ' views';
+  $('sofar').style.opacity = span(t, HOOK, HOOK + 0.5);
+  $('fill').style.width = (100 * clamp(shift / G)).toFixed(2) + '%';
+
+  // the hook
+  const out = 1 - span(t, HOOK - 0.35, HOOK), lines = $('hook').children;
+  [0.15, 1.3, 1.9, 2.5].forEach((at0, i) => show(lines[i], span(t, at0, at0 + 0.45) * out));
+
+  // the steps
+  STEPS.forEach((s, i) => {
+    const el = $('step-' + i), tau = t - s.t0, on = tau >= -0.05 && t < s.t1;
+    el.style.visibility = on ? 'visible' : 'hidden';
+    const row = $('row-' + i), rp = span(t, s.t1 - 0.3, s.t1 + 0.15);
+    show(row, rp, -14); row.classList.toggle('now', t < s.t1 + 1.1 && t < END);
+    if (!on) return;
+    const gone = 1 - span(tau, s.dur - 0.3, s.dur), p = parts[i];
+    show(p.head, span(tau, 0, 0.35) * gone);
+    if (p.say) show(p.say, span(tau, 0.12, 0.5) * gone);
+    if (p.grid) { show(p.grid, span(tau, 0.15, 0.5) * gone, 0); drawGrid(tau); }
+    const symAt = p.grid ? 2.5 : 0.45, numAt = symAt + 0.75, resAt = (p.num ? numAt + 0.95 : symAt + 0.7);
+    show(p.sym, span(tau, symAt, symAt + 0.4) * gone);
+    if (p.num) { const w = span(tau, numAt, numAt + 0.7); p.num.style.opacity = (Math.min(1, w * 3) * gone).toFixed(3); p.num.style.clipPath = `inset(-20px ${(100 * (1 - w)).toFixed(2)}% -20px 0)`; }
+    if (p.bars) {
+      [...p.bars.children].forEach((b, k) => { const q = span(tau, symAt + 0.7 + 0.45 * k, symAt + 1.3 + 0.45 * k); b.style.opacity = (Math.min(1, q * 4) * gone).toFixed(3); b.firstElementChild.style.width = (q * b.firstElementChild.dataset.w) + 'px'; });
+    }
+    if (p.gloss) show(p.gloss, span(tau, symAt + 0.3, symAt + 0.7) * gone, 0);
+    if (p.res) show(p.res, span(tau, resAt, resAt + 0.4) * gone);
+    if (p.two) show(p.two, span(tau, p.bars ? symAt + 2.3 : resAt, (p.bars ? symAt + 2.3 : resAt) + 0.4) * gone);
+    show(p.src, span(tau, symAt + 0.25, symAt + 0.65) * gone, 0);
+  });
+  $('lhead').style.opacity = span(t, STEPS[6].t1 - 0.3, STEPS[6].t1 + 0.15);
+
+  // the answer
+  const v = $('verdict').children;
+  [0, 0.25, 1.9, 3.6].forEach((d, i) => show(v[i], span(t, END + d, END + d + 0.5)));
+  $('verdict').style.visibility = t >= END ? 'visible' : 'hidden';
+  show($('foot'), span(t, END + 4.6, END + 5.1), 0);
+}
+
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' }, options: { enableMenu: false }, startup: { typeset: false } };
+window.READY = false;
+window.addEventListener('load', async () => {
+  try {
+    await Promise.all([document.fonts.ready, setupGL(), MathJax.startup.promise.then(() => MathJax.typesetPromise())]);
+    layout(); seek(+new URLSearchParams(location.search).get('t') || 0);
+    window.READY = true;
+  } catch (err) { $('err').textContent += String(err); window.READY = 'failed'; }
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</body></html>

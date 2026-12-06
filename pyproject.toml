@@ -1,0 +1,6 @@
+[project]
+name = "ugc-diffusion-clipping-rsi-takeover-sim"
+version = "0.1.0"
+description = "Non-LLM simulation of how far fake political AI videos spread before correction, and how many people they move"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0"]
