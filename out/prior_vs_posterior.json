@@ -1,0 +1,1672 @@
+{
+  "n_prior_reference_draws": 10000,
+  "n_posterior_draws": 249,
+  "n_data_updated_parameters": 18,
+  "n_unidentified_assumptions": 38,
+  "parameters": [
+    {
+      "parameter": "R_med",
+      "description": "Median organic branching ratio",
+      "block": "cascade_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.10552,
+      "prior_90ci": [
+        0.04397,
+        0.25384
+      ],
+      "prior_50iqr": [
+        0.06464,
+        0.17272
+      ],
+      "post_p50": 0.11039,
+      "post_90ci": [
+        0.04642,
+        0.22989
+      ],
+      "post_50iqr": [
+        0.07157,
+        0.15696
+      ],
+      "width_shrinkage_pct": 12.6,
+      "median_shift_pct_of_prior": 2.3
+    },
+    {
+      "parameter": "R_sig",
+      "description": "Log-SD of organic branching ratio",
+      "block": "cascade_calib",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 1.04858,
+      "prior_90ci": [
+        0.78065,
+        1.3206
+      ],
+      "prior_50iqr": [
+        0.89923,
+        1.19651
+      ],
+      "post_p50": 1.0839,
+      "post_90ci": [
+        0.80445,
+        1.31876
+      ],
+      "post_50iqr": [
+        0.94321,
+        1.1775
+      ],
+      "width_shrinkage_pct": 4.7,
+      "median_shift_pct_of_prior": 6.5
+    },
+    {
+      "parameter": "seed_med",
+      "description": "Median cold-start cohort seed impressions",
+      "block": "cascade_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 86.39446,
+      "prior_90ci": [
+        31.57572,
+        233.50032
+      ],
+      "prior_50iqr": [
+        49.61254,
+        151.38993
+      ],
+      "post_p50": 107.27194,
+      "post_90ci": [
+        37.22573,
+        232.12235
+      ],
+      "post_50iqr": [
+        64.7586,
+        161.44729
+      ],
+      "width_shrinkage_pct": 3.5,
+      "median_shift_pct_of_prior": 10.3
+    },
+    {
+      "parameter": "seed_sig",
+      "description": "Log-SD of initial cohort seed",
+      "block": "cascade_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 1.65257,
+      "prior_90ci": [
+        1.24293,
+        2.05537
+      ],
+      "prior_50iqr": [
+        1.4295,
+        1.87829
+      ],
+      "post_p50": 1.74597,
+      "post_90ci": [
+        1.25519,
+        2.05252
+      ],
+      "post_50iqr": [
+        1.47439,
+        1.92361
+      ],
+      "width_shrinkage_pct": 1.9,
+      "median_shift_pct_of_prior": 11.5
+    },
+    {
+      "parameter": "f_med",
+      "description": "Median topic audience fraction",
+      "block": "cascade_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 4e-05,
+      "prior_90ci": [
+        1e-05,
+        0.00032
+      ],
+      "prior_50iqr": [
+        1e-05,
+        0.00014
+      ],
+      "post_p50": 3e-05,
+      "post_90ci": [
+        1e-05,
+        0.00028
+      ],
+      "post_50iqr": [
+        1e-05,
+        9e-05
+      ],
+      "width_shrinkage_pct": 13.8,
+      "median_shift_pct_of_prior": 5.0
+    },
+    {
+      "parameter": "f_sig",
+      "description": "Log-SD of topic audience fraction",
+      "block": "cascade_calib",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 1.49675,
+      "prior_90ci": [
+        1.09578,
+        1.89987
+      ],
+      "prior_50iqr": [
+        1.27482,
+        1.72277
+      ],
+      "post_p50": 1.51249,
+      "post_90ci": [
+        1.14236,
+        1.91061
+      ],
+      "post_50iqr": [
+        1.29263,
+        1.71627
+      ],
+      "width_shrinkage_pct": 4.5,
+      "median_shift_pct_of_prior": 2.0
+    },
+    {
+      "parameter": "k_disp",
+      "description": "Gamma onward branching dispersion",
+      "block": "cascade_calib",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.11448,
+      "prior_90ci": [
+        0.03411,
+        0.38999
+      ],
+      "prior_50iqr": [
+        0.05858,
+        0.22484
+      ],
+      "post_p50": 0.10809,
+      "post_90ci": [
+        0.03509,
+        0.38097
+      ],
+      "post_50iqr": [
+        0.05485,
+        0.22895
+      ],
+      "width_shrinkage_pct": 2.8,
+      "median_shift_pct_of_prior": 1.8
+    },
+    {
+      "parameter": "leak",
+      "description": "Cross-platform resharing leak rate",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.02192,
+      "prior_90ci": [
+        0.0069,
+        0.07014
+      ],
+      "prior_50iqr": [
+        0.01172,
+        0.04156
+      ],
+      "post_p50": 0.02174,
+      "post_90ci": [
+        0.00688,
+        0.07387
+      ],
+      "post_50iqr": [
+        0.01155,
+        0.04199
+      ],
+      "width_shrinkage_pct": -5.9,
+      "median_shift_pct_of_prior": 0.3
+    },
+    {
+      "parameter": "tempo",
+      "description": "Recommender latency multiplier",
+      "block": "cascade_calib",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.13208,
+      "prior_90ci": [
+        0.05523,
+        0.31768
+      ],
+      "prior_50iqr": [
+        0.08171,
+        0.21628
+      ],
+      "post_p50": 0.12655,
+      "post_90ci": [
+        0.0547,
+        0.31011
+      ],
+      "post_50iqr": [
+        0.07825,
+        0.21649
+      ],
+      "width_shrinkage_pct": 2.7,
+      "median_shift_pct_of_prior": 2.1
+    },
+    {
+      "parameter": "theta_cop",
+      "description": "Clayton copula cross-platform audience overlap",
+      "block": "assumption",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.79235,
+      "prior_90ci": [
+        0.39285,
+        1.20874
+      ],
+      "prior_50iqr": [
+        0.56972,
+        1.02423
+      ],
+      "post_p50": 0.86201,
+      "post_90ci": [
+        0.38511,
+        1.22368
+      ],
+      "post_50iqr": [
+        0.62999,
+        1.04483
+      ],
+      "width_shrinkage_pct": -2.8,
+      "median_shift_pct_of_prior": 8.5
+    },
+    {
+      "parameter": "repeat_views",
+      "description": "Platform views per distinct viewer",
+      "block": "cascade_calib",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 1.32967,
+      "prior_90ci": [
+        1.19439,
+        1.46436
+      ],
+      "prior_50iqr": [
+        1.25392,
+        1.40498
+      ],
+      "post_p50": 1.33653,
+      "post_90ci": [
+        1.20058,
+        1.46531
+      ],
+      "post_50iqr": [
+        1.2509,
+        1.39447
+      ],
+      "width_shrinkage_pct": 1.9,
+      "median_shift_pct_of_prior": 2.5
+    },
+    {
+      "parameter": "omega_cold",
+      "description": "Cold botnet trust multiplier (Spamouflage)",
+      "block": "regime_calib",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.18378,
+      "prior_90ci": [
+        0.03685,
+        0.33189
+      ],
+      "prior_50iqr": [
+        0.10183,
+        0.2656
+      ],
+      "post_p50": 0.19823,
+      "post_90ci": [
+        0.06393,
+        0.32943
+      ],
+      "post_50iqr": [
+        0.1381,
+        0.25121
+      ],
+      "width_shrinkage_pct": 10.0,
+      "median_shift_pct_of_prior": 4.9
+    },
+    {
+      "parameter": "omega_covert",
+      "description": "Covert state non-bounty multiplier (IRA IG)",
+      "block": "regime_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.74965,
+      "prior_90ci": [
+        0.30484,
+        1.19894
+      ],
+      "prior_50iqr": [
+        0.50021,
+        1.00599
+      ],
+      "post_p50": 0.62229,
+      "post_90ci": [
+        0.2794,
+        1.12766
+      ],
+      "post_50iqr": [
+        0.39619,
+        0.88369
+      ],
+      "width_shrinkage_pct": 5.1,
+      "median_shift_pct_of_prior": 14.2
+    },
+    {
+      "parameter": "omega_warm",
+      "description": "Warmed bounty burner multiplier (Maldita ring)",
+      "block": "regime_calib",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 2.29485,
+      "prior_90ci": [
+        1.00099,
+        3.64799
+      ],
+      "prior_50iqr": [
+        1.56873,
+        3.05022
+      ],
+      "post_p50": 2.43757,
+      "post_90ci": [
+        1.12373,
+        3.67693
+      ],
+      "post_50iqr": [
+        1.83212,
+        3.04896
+      ],
+      "width_shrinkage_pct": 3.5,
+      "median_shift_pct_of_prior": 5.4
+    },
+    {
+      "parameter": "theta_med",
+      "description": "Median viral views before fact-check notice",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 61074.95866,
+      "prior_90ci": [
+        17285.00314,
+        215712.04574
+      ],
+      "prior_50iqr": [
+        30205.75406,
+        123502.43262
+      ],
+      "post_p50": 66606.1072,
+      "post_90ci": [
+        16901.74057,
+        212130.11764
+      ],
+      "post_50iqr": [
+        32745.2653,
+        126461.00308
+      ],
+      "width_shrinkage_pct": 1.6,
+      "median_shift_pct_of_prior": 2.8
+    },
+    {
+      "parameter": "lag_med",
+      "description": "Community Notes consensus delay (hours)",
+      "block": "literature_prior",
+      "status": "Meta-analytic literature prior",
+      "prior_p50": 18.62141,
+      "prior_90ci": [
+        14.76661,
+        22.58585
+      ],
+      "prior_50iqr": [
+        16.50388,
+        20.85195
+      ],
+      "post_p50": 18.06651,
+      "post_90ci": [
+        14.64086,
+        22.68768
+      ],
+      "post_50iqr": [
+        15.9545,
+        20.56237
+      ],
+      "width_shrinkage_pct": -2.9,
+      "median_shift_pct_of_prior": 7.1
+    },
+    {
+      "parameter": "cmax",
+      "description": "Max fraction of post-note viewers seeing correction",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.57272,
+      "prior_90ci": [
+        0.37212,
+        0.77786
+      ],
+      "prior_50iqr": [
+        0.46004,
+        0.68518
+      ],
+      "post_p50": 0.57482,
+      "post_90ci": [
+        0.37298,
+        0.77406
+      ],
+      "post_50iqr": [
+        0.44448,
+        0.68089
+      ],
+      "width_shrinkage_pct": 1.1,
+      "median_shift_pct_of_prior": 0.5
+    },
+    {
+      "parameter": "tau_corr_spread",
+      "description": "Note rollout time constant after consensus (h)",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 1.33007,
+      "prior_90ci": [
+        0.55271,
+        3.19964
+      ],
+      "prior_50iqr": [
+        0.81772,
+        2.15793
+      ],
+      "post_p50": 1.4393,
+      "post_90ci": [
+        0.59444,
+        3.2181
+      ],
+      "post_50iqr": [
+        0.85999,
+        2.29191
+      ],
+      "width_shrinkage_pct": 0.9,
+      "median_shift_pct_of_prior": 4.1
+    },
+    {
+      "parameter": "p_never_overt",
+      "description": "Share of overt claims never receiving a note",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.64963,
+      "prior_90ci": [
+        0.47047,
+        0.83116
+      ],
+      "prior_50iqr": [
+        0.54954,
+        0.75119
+      ],
+      "post_p50": 0.63254,
+      "post_90ci": [
+        0.46664,
+        0.82747
+      ],
+      "post_50iqr": [
+        0.54034,
+        0.73327
+      ],
+      "width_shrinkage_pct": -0.0,
+      "median_shift_pct_of_prior": 4.7
+    },
+    {
+      "parameter": "p_never_ambient",
+      "description": "Share of un-fact-checkable ambient clips never noted",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.97318,
+      "prior_90ci": [
+        0.95225,
+        0.99461
+      ],
+      "prior_50iqr": [
+        0.9616,
+        0.98498
+      ],
+      "post_p50": 0.97293,
+      "post_90ci": [
+        0.95158,
+        0.99533
+      ],
+      "post_50iqr": [
+        0.95999,
+        0.98382
+      ],
+      "width_shrinkage_pct": -3.3,
+      "median_shift_pct_of_prior": 0.6
+    },
+    {
+      "parameter": "damp",
+      "description": "Post-note resharing reduction",
+      "block": "literature_prior",
+      "status": "Meta-analytic literature prior",
+      "prior_p50": 0.42128,
+      "prior_90ci": [
+        0.2,
+        0.66893
+      ],
+      "prior_50iqr": [
+        0.31881,
+        0.52596
+      ],
+      "post_p50": 0.41262,
+      "post_90ci": [
+        0.2,
+        0.66867
+      ],
+      "post_50iqr": [
+        0.29571,
+        0.53374
+      ],
+      "width_shrinkage_pct": 0.1,
+      "median_shift_pct_of_prior": 1.8
+    },
+    {
+      "parameter": "label_cut",
+      "description": "Belief discount on AI-labelled clips",
+      "block": "literature_prior",
+      "status": "Meta-analytic literature prior",
+      "prior_p50": 0.30567,
+      "prior_90ci": [
+        0.14336,
+        0.463
+      ],
+      "prior_50iqr": [
+        0.23755,
+        0.36853
+      ],
+      "post_p50": 0.30536,
+      "post_90ci": [
+        0.1261,
+        0.47345
+      ],
+      "post_50iqr": [
+        0.23386,
+        0.3667
+      ],
+      "width_shrinkage_pct": -8.7,
+      "median_shift_pct_of_prior": 0.1
+    },
+    {
+      "parameter": "a_2026",
+      "description": "2026.0 frontier T2V artifact intensity d'",
+      "block": "diffusion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.9045,
+      "prior_90ci": [
+        0.40129,
+        1.39429
+      ],
+      "prior_50iqr": [
+        0.62752,
+        1.17674
+      ],
+      "post_p50": 0.64233,
+      "post_90ci": [
+        0.53864,
+        0.74393
+      ],
+      "post_50iqr": [
+        0.60764,
+        0.67745
+      ],
+      "width_shrinkage_pct": 79.3,
+      "median_shift_pct_of_prior": 26.4
+    },
+    {
+      "parameter": "kappa_base",
+      "description": "2024-2026 empirical DiT artifact decay rate (1/yr)",
+      "block": "diffusion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.47238,
+      "prior_90ci": [
+        0.12294,
+        0.81141
+      ],
+      "prior_50iqr": [
+        0.27904,
+        0.66214
+      ],
+      "post_p50": 0.3649,
+      "post_90ci": [
+        0.2218,
+        0.52044
+      ],
+      "post_50iqr": [
+        0.3195,
+        0.43618
+      ],
+      "width_shrinkage_pct": 56.6,
+      "median_shift_pct_of_prior": 15.6
+    },
+    {
+      "parameter": "kappa_rsi",
+      "description": "Post-2026 RSI VLM-critic acceleration (1/yr)",
+      "block": "scenario_assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.8291,
+      "prior_90ci": [
+        0.57773,
+        1.07181
+      ],
+      "prior_50iqr": [
+        0.6873,
+        0.96405
+      ],
+      "post_p50": 0.80596,
+      "post_90ci": [
+        0.57302,
+        1.07049
+      ],
+      "post_50iqr": [
+        0.6868,
+        0.93418
+      ],
+      "width_shrinkage_pct": -0.7,
+      "median_shift_pct_of_prior": 4.7
+    },
+    {
+      "parameter": "t_rsi_onset",
+      "description": "Onset year of RSI diffusion post-training",
+      "block": "scenario_assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 2026.74909,
+      "prior_90ci": [
+        2026.47671,
+        2027.021
+      ],
+      "prior_50iqr": [
+        2026.60091,
+        2026.9017
+      ],
+      "post_p50": 2026.72377,
+      "post_90ci": [
+        2026.49119,
+        2027.02423
+      ],
+      "post_50iqr": [
+        2026.59312,
+        2026.88978
+      ],
+      "width_shrinkage_pct": 2.1,
+      "median_shift_pct_of_prior": 4.7
+    },
+    {
+      "parameter": "i2v_factor",
+      "description": "Single-shot keyframe I2V vs raw T2V artifact ratio",
+      "block": "diffusion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.62733,
+      "prior_90ci": [
+        0.28844,
+        0.96162
+      ],
+      "prior_50iqr": [
+        0.4371,
+        0.81134
+      ],
+      "post_p50": 0.5734,
+      "post_90ci": [
+        0.4043,
+        0.79027
+      ],
+      "post_50iqr": [
+        0.50067,
+        0.66426
+      ],
+      "width_shrinkage_pct": 42.7,
+      "median_shift_pct_of_prior": 8.0
+    },
+    {
+      "parameter": "eta_best_of_m",
+      "description": "Best-of-M VLM rejection-sampling scaling exponent",
+      "block": "scenario_assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.23973,
+      "prior_90ci": [
+        0.18642,
+        0.29411
+      ],
+      "prior_50iqr": [
+        0.21059,
+        0.2697
+      ],
+      "post_p50": 0.23465,
+      "post_90ci": [
+        0.18661,
+        0.29138
+      ],
+      "post_50iqr": [
+        0.20542,
+        0.2675
+      ],
+      "width_shrinkage_pct": 2.7,
+      "median_shift_pct_of_prior": 4.7
+    },
+    {
+      "parameter": "M_2026",
+      "description": "2026 VLM candidate pool size per uploaded clip",
+      "block": "scenario_assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 3.2555,
+      "prior_90ci": [
+        2.12966,
+        4.36465
+      ],
+      "prior_50iqr": [
+        2.62021,
+        3.86619
+      ],
+      "post_p50": 3.32637,
+      "post_90ci": [
+        2.09366,
+        4.39141
+      ],
+      "post_50iqr": [
+        2.56971,
+        3.88717
+      ],
+      "width_shrinkage_pct": -2.8,
+      "median_shift_pct_of_prior": 3.2
+    },
+    {
+      "parameter": "M_double_yr",
+      "description": "Doubling time of candidate pool M(t) (yr)",
+      "block": "scenario_assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.87489,
+      "prior_90ci": [
+        0.62642,
+        1.12104
+      ],
+      "prior_50iqr": [
+        0.73623,
+        1.00884
+      ],
+      "post_p50": 0.8742,
+      "post_90ci": [
+        0.62392,
+        1.12789
+      ],
+      "post_50iqr": [
+        0.74583,
+        1.01402
+      ],
+      "width_shrinkage_pct": -1.9,
+      "median_shift_pct_of_prior": 0.1
+    },
+    {
+      "parameter": "unwarned_ratio",
+      "description": "Unwarned feed scroll vs warned forensic scrutiny ratio",
+      "block": "diffusion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.34945,
+      "prior_90ci": [
+        0.08004,
+        0.6212
+      ],
+      "prior_50iqr": [
+        0.20041,
+        0.49754
+      ],
+      "post_p50": 0.23088,
+      "post_90ci": [
+        0.11622,
+        0.38103
+      ],
+      "post_50iqr": [
+        0.17816,
+        0.29529
+      ],
+      "width_shrinkage_pct": 51.1,
+      "median_shift_pct_of_prior": 21.9
+    },
+    {
+      "parameter": "label_2026",
+      "description": "2026 baseline automated platform AI-label recall",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.3209,
+      "prior_90ci": [
+        0.2298,
+        0.41016
+      ],
+      "prior_50iqr": [
+        0.27084,
+        0.37079
+      ],
+      "post_p50": 0.32362,
+      "post_90ci": [
+        0.23302,
+        0.40671
+      ],
+      "post_50iqr": [
+        0.27562,
+        0.37126
+      ],
+      "width_shrinkage_pct": 3.7,
+      "median_shift_pct_of_prior": 1.5
+    },
+    {
+      "parameter": "c_floor_sec",
+      "description": "Asymptotic distilled inference floor ($/sec)",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.00327,
+      "prior_90ci": [
+        0.00167,
+        0.00483
+      ],
+      "prior_50iqr": [
+        0.00236,
+        0.00411
+      ],
+      "post_p50": 0.00325,
+      "post_90ci": [
+        0.00163,
+        0.00484
+      ],
+      "post_50iqr": [
+        0.00242,
+        0.00427
+      ],
+      "width_shrinkage_pct": -1.8,
+      "median_shift_pct_of_prior": 0.5
+    },
+    {
+      "parameter": "c_halving_yr",
+      "description": "2025-2026 audio-video $/sec API price halving time (yr)",
+      "block": "diffusion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.75496,
+      "prior_90ci": [
+        0.25812,
+        1.24367
+      ],
+      "prior_50iqr": [
+        0.47648,
+        1.02559
+      ],
+      "post_p50": 0.32232,
+      "post_90ci": [
+        0.26843,
+        0.40214
+      ],
+      "post_50iqr": [
+        0.29756,
+        0.35322
+      ],
+      "width_shrinkage_pct": 86.4,
+      "median_shift_pct_of_prior": 43.9
+    },
+    {
+      "parameter": "beta_loop_lift",
+      "description": "First-10-min comment-drawer video loop-completion lift",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.3705,
+      "prior_90ci": [
+        0.23544,
+        0.5058
+      ],
+      "prior_50iqr": [
+        0.29513,
+        0.44417
+      ],
+      "post_p50": 0.37295,
+      "post_90ci": [
+        0.23242,
+        0.50825
+      ],
+      "post_50iqr": [
+        0.28612,
+        0.4456
+      ],
+      "width_shrinkage_pct": -2.0,
+      "median_shift_pct_of_prior": 0.9
+    },
+    {
+      "parameter": "gamma_bandwagon",
+      "description": "Congruent comment bandwagon persuasion lift",
+      "block": "literature_prior",
+      "status": "Meta-analytic literature prior",
+      "prior_p50": 0.40324,
+      "prior_90ci": [
+        0.25592,
+        0.54868
+      ],
+      "prior_50iqr": [
+        0.3436,
+        0.46287
+      ],
+      "post_p50": 0.39954,
+      "post_90ci": [
+        0.25176,
+        0.55307
+      ],
+      "post_50iqr": [
+        0.34113,
+        0.45663
+      ],
+      "width_shrinkage_pct": -2.9,
+      "median_shift_pct_of_prior": 1.3
+    },
+    {
+      "parameter": "gamma_reactance",
+      "description": "Repetitive clone-bot reactance backlash",
+      "block": "literature_prior",
+      "status": "Meta-analytic literature prior",
+      "prior_p50": 0.30179,
+      "prior_90ci": [
+        0.19208,
+        0.40806
+      ],
+      "prior_50iqr": [
+        0.24065,
+        0.36121
+      ],
+      "post_p50": 0.30008,
+      "post_90ci": [
+        0.1957,
+        0.40969
+      ],
+      "post_50iqr": [
+        0.2377,
+        0.3702
+      ],
+      "width_shrinkage_pct": 0.9,
+      "median_shift_pct_of_prior": 0.8
+    },
+    {
+      "parameter": "parasitic_views_per_comment",
+      "description": "Views per hijacked comment on organic viral threads",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 59.95973,
+      "prior_90ci": [
+        27.47355,
+        129.3718
+      ],
+      "prior_50iqr": [
+        39.01159,
+        91.07742
+      ],
+      "post_p50": 56.40969,
+      "post_90ci": [
+        27.14196,
+        129.03844
+      ],
+      "post_50iqr": [
+        37.38678,
+        86.00724
+      ],
+      "width_shrinkage_pct": 0.0,
+      "median_shift_pct_of_prior": 3.5
+    },
+    {
+      "parameter": "believe",
+      "description": "Baseline unlabelled synthetic-clip credence",
+      "block": "literature_prior",
+      "status": "Meta-analytic literature prior",
+      "prior_p50": 0.40244,
+      "prior_90ci": [
+        0.10286,
+        0.76544
+      ],
+      "prior_50iqr": [
+        0.25575,
+        0.56133
+      ],
+      "post_p50": 0.40896,
+      "post_90ci": [
+        0.10329,
+        0.77597
+      ],
+      "post_50iqr": [
+        0.277,
+        0.57003
+      ],
+      "width_shrinkage_pct": -1.5,
+      "median_shift_pct_of_prior": 1.0
+    },
+    {
+      "parameter": "vote_shift_pp",
+      "description": "Full-watch presidential vote shift e_0 (pp)",
+      "block": "persuasion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.81647,
+      "prior_90ci": [
+        0.28148,
+        2.24339
+      ],
+      "prior_50iqr": [
+        0.44382,
+        1.43745
+      ],
+      "post_p50": 0.81019,
+      "post_90ci": [
+        0.56988,
+        1.04748
+      ],
+      "post_50iqr": [
+        0.71197,
+        0.90806
+      ],
+      "width_shrinkage_pct": 75.7,
+      "median_shift_pct_of_prior": 0.3
+    },
+    {
+      "parameter": "issue_shift_pp",
+      "description": "Full-watch policy/evaluative attitude shift (pp)",
+      "block": "literature_prior",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 5.45853,
+      "prior_90ci": [
+        2.40893,
+        12.42329
+      ],
+      "prior_50iqr": [
+        3.88161,
+        7.60728
+      ],
+      "post_p50": 5.97811,
+      "post_90ci": [
+        2.26284,
+        10.43124
+      ],
+      "post_50iqr": [
+        4.13347,
+        7.84046
+      ],
+      "width_shrinkage_pct": 18.4,
+      "median_shift_pct_of_prior": 5.2
+    },
+    {
+      "parameter": "half_life_h",
+      "description": "Fast persuasion decay half-life (hours)",
+      "block": "persuasion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 86.0788,
+      "prior_90ci": [
+        22.52618,
+        329.77575
+      ],
+      "prior_50iqr": [
+        40.76556,
+        180.49476
+      ],
+      "post_p50": 76.56694,
+      "post_90ci": [
+        41.4843,
+        145.63394
+      ],
+      "post_50iqr": [
+        58.37783,
+        101.71691
+      ],
+      "width_shrinkage_pct": 66.1,
+      "median_shift_pct_of_prior": 3.1
+    },
+    {
+      "parameter": "attention_feed",
+      "description": "Passive scroll-past feed attention fraction a_attn",
+      "block": "persuasion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.20547,
+      "prior_90ci": [
+        0.05798,
+        0.73648
+      ],
+      "prior_50iqr": [
+        0.10037,
+        0.41676
+      ],
+      "post_p50": 0.25084,
+      "post_90ci": [
+        0.07844,
+        0.63042
+      ],
+      "post_50iqr": [
+        0.15993,
+        0.36559
+      ],
+      "width_shrinkage_pct": 18.6,
+      "median_shift_pct_of_prior": 6.7
+    },
+    {
+      "parameter": "conc_national",
+      "description": "National Gamma exposure dispersion c_3",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.15092,
+      "prior_90ci": [
+        0.04575,
+        0.48524
+      ],
+      "prior_50iqr": [
+        0.07766,
+        0.28933
+      ],
+      "post_p50": 0.16128,
+      "post_90ci": [
+        0.046,
+        0.45057
+      ],
+      "post_50iqr": [
+        0.07431,
+        0.2998
+      ],
+      "width_shrinkage_pct": 7.9,
+      "median_shift_pct_of_prior": 2.4
+    },
+    {
+      "parameter": "conc_pocket",
+      "description": "Targeted single-topic pocket dispersion c_2",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.44175,
+      "prior_90ci": [
+        0.23578,
+        0.83853
+      ],
+      "prior_50iqr": [
+        0.31268,
+        0.62838
+      ],
+      "post_p50": 0.42779,
+      "post_90ci": [
+        0.23803,
+        0.84404
+      ],
+      "post_50iqr": [
+        0.31322,
+        0.61483
+      ],
+      "width_shrinkage_pct": -0.5,
+      "median_shift_pct_of_prior": 2.3
+    },
+    {
+      "parameter": "persist_vote",
+      "description": "Slow-fading associative share for overt ads",
+      "block": "persuasion_calib",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.01558,
+      "prior_90ci": [
+        0.00356,
+        0.06885
+      ],
+      "prior_50iqr": [
+        0.00692,
+        0.03606
+      ],
+      "post_p50": 0.01344,
+      "post_90ci": [
+        0.0033,
+        0.06528
+      ],
+      "post_50iqr": [
+        0.00613,
+        0.03244
+      ],
+      "width_shrinkage_pct": 5.1,
+      "median_shift_pct_of_prior": 3.3
+    },
+    {
+      "parameter": "persist_ambient",
+      "description": "Slow-fading associative share for ambient clips",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.02525,
+      "prior_90ci": [
+        0.00563,
+        0.09
+      ],
+      "prior_50iqr": [
+        0.01108,
+        0.0581
+      ],
+      "post_p50": 0.02214,
+      "post_90ci": [
+        0.00509,
+        0.09
+      ],
+      "post_50iqr": [
+        0.00951,
+        0.04964
+      ],
+      "width_shrinkage_pct": -0.6,
+      "median_shift_pct_of_prior": 3.7
+    },
+    {
+      "parameter": "topic_slot_cap_day",
+      "description": "Daily per-user socio-political feed-slot cap",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 2.49977,
+      "prior_90ci": [
+        1.51432,
+        3.48396
+      ],
+      "prior_50iqr": [
+        1.94645,
+        3.04133
+      ],
+      "post_p50": 2.56322,
+      "post_90ci": [
+        1.53002,
+        3.47257
+      ],
+      "post_50iqr": [
+        1.96,
+        3.04821
+      ],
+      "width_shrinkage_pct": 1.4,
+      "median_shift_pct_of_prior": 3.2
+    },
+    {
+      "parameter": "persist_issue",
+      "description": "Slow-fading share for policy/datacenter issues",
+      "block": "literature_prior",
+      "status": "Meta-analytic literature prior",
+      "prior_p50": 0.32148,
+      "prior_90ci": [
+        0.17587,
+        0.46357
+      ],
+      "prior_50iqr": [
+        0.24031,
+        0.40046
+      ],
+      "post_p50": 0.31763,
+      "post_90ci": [
+        0.17551,
+        0.4645
+      ],
+      "post_50iqr": [
+        0.24802,
+        0.39504
+      ],
+      "width_shrinkage_pct": -0.4,
+      "median_shift_pct_of_prior": 1.3
+    },
+    {
+      "parameter": "slow_days",
+      "description": "Half-life of slow associative memory stock (days)",
+      "block": "persuasion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 181.9848,
+      "prior_90ci": [
+        46.81878,
+        686.86603
+      ],
+      "prior_50iqr": [
+        85.5735,
+        384.91715
+      ],
+      "post_p50": 129.93818,
+      "post_90ci": [
+        43.32034,
+        665.96382
+      ],
+      "post_50iqr": [
+        74.59631,
+        355.97363
+      ],
+      "width_shrinkage_pct": 2.7,
+      "median_shift_pct_of_prior": 8.1
+    },
+    {
+      "parameter": "sat_vote_pp",
+      "description": "Individual vote-probability saturation ceiling (pp)",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 9.45678,
+      "prior_90ci": [
+        5.88167,
+        13.09021
+      ],
+      "prior_50iqr": [
+        7.47094,
+        11.44686
+      ],
+      "post_p50": 9.57577,
+      "post_90ci": [
+        6.2079,
+        13.10531
+      ],
+      "post_50iqr": [
+        7.59838,
+        11.59196
+      ],
+      "width_shrinkage_pct": 4.3,
+      "median_shift_pct_of_prior": 1.7
+    },
+    {
+      "parameter": "sat_issue_pp",
+      "description": "Individual issue-attitude saturation ceiling (pp)",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 27.86839,
+      "prior_90ci": [
+        19.00849,
+        37.00588
+      ],
+      "prior_50iqr": [
+        22.85545,
+        32.94571
+      ],
+      "post_p50": 29.12289,
+      "post_90ci": [
+        19.08485,
+        36.9701
+      ],
+      "post_50iqr": [
+        23.62203,
+        32.78913
+      ],
+      "width_shrinkage_pct": 0.6,
+      "median_shift_pct_of_prior": 7.0
+    },
+    {
+      "parameter": "pocket_enrichment",
+      "description": "Single-topic burner niche routing enrichment",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 6.88514,
+      "prior_90ci": [
+        4.46678,
+        9.24662
+      ],
+      "prior_50iqr": [
+        5.5693,
+        8.20565
+      ],
+      "post_p50": 6.64642,
+      "post_90ci": [
+        4.5238,
+        9.22951
+      ],
+      "post_50iqr": [
+        5.41522,
+        7.87211
+      ],
+      "width_shrinkage_pct": 1.6,
+      "median_shift_pct_of_prior": 5.0
+    },
+    {
+      "parameter": "pocket_turnout",
+      "description": "Validated turnout rate of 18M swing-state feed pocket",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.64965,
+      "prior_90ci": [
+        0.58706,
+        0.71341
+      ],
+      "prior_50iqr": [
+        0.61518,
+        0.68515
+      ],
+      "post_p50": 0.64508,
+      "post_90ci": [
+        0.58882,
+        0.71215
+      ],
+      "post_50iqr": [
+        0.61586,
+        0.68134
+      ],
+      "width_shrinkage_pct": 2.4,
+      "median_shift_pct_of_prior": 3.6
+    },
+    {
+      "parameter": "nonpocket_social_share",
+      "description": "Share of non-pocket swing voters on general social platforms",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.67092,
+      "prior_90ci": [
+        0.58955,
+        0.75121
+      ],
+      "prior_50iqr": [
+        0.62544,
+        0.71522
+      ],
+      "post_p50": 0.66384,
+      "post_90ci": [
+        0.59123,
+        0.74411
+      ],
+      "post_50iqr": [
+        0.62722,
+        0.70665
+      ],
+      "width_shrinkage_pct": 5.4,
+      "median_shift_pct_of_prior": 4.4
+    },
+    {
+      "parameter": "fj_peer_weight",
+      "description": "Friedkin-Johnsen peer reinforcement weight",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.1993,
+      "prior_90ci": [
+        0.12829,
+        0.2715
+      ],
+      "prior_50iqr": [
+        0.15983,
+        0.24031
+      ],
+      "post_p50": 0.20432,
+      "post_90ci": [
+        0.12719,
+        0.27127
+      ],
+      "post_50iqr": [
+        0.15784,
+        0.24146
+      ],
+      "width_shrinkage_pct": -0.6,
+      "median_shift_pct_of_prior": 3.5
+    },
+    {
+      "parameter": "cynicism_floor",
+      "description": "Post-truth System-1 affective trust floor tau_inf",
+      "block": "scenario_assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.58594,
+      "prior_90ci": [
+        0.43841,
+        0.7331
+      ],
+      "prior_50iqr": [
+        0.50421,
+        0.66589
+      ],
+      "post_p50": 0.58634,
+      "post_90ci": [
+        0.43971,
+        0.73825
+      ],
+      "post_50iqr": [
+        0.50877,
+        0.66879
+      ],
+      "width_shrinkage_pct": -1.3,
+      "median_shift_pct_of_prior": 0.1
+    },
+    {
+      "parameter": "cynicism_rate",
+      "description": "Epistemic cynicism adaptation rate",
+      "block": "scenario_assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.47667,
+      "prior_90ci": [
+        0.27313,
+        0.67857
+      ],
+      "prior_50iqr": [
+        0.36238,
+        0.58806
+      ],
+      "post_p50": 0.48809,
+      "post_90ci": [
+        0.27261,
+        0.67269
+      ],
+      "post_50iqr": [
+        0.38753,
+        0.58512
+      ],
+      "width_shrinkage_pct": 1.3,
+      "median_shift_pct_of_prior": 2.8
+    },
+    {
+      "parameter": "comp_cancel_max",
+      "description": "Chong-Druckman max rival counter-framing cancellation",
+      "block": "persuasion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.62363,
+      "prior_90ci": [
+        0.33451,
+        0.91837
+      ],
+      "prior_50iqr": [
+        0.46284,
+        0.78511
+      ],
+      "post_p50": 0.75522,
+      "post_90ci": [
+        0.58993,
+        0.89839
+      ],
+      "post_50iqr": [
+        0.68487,
+        0.82155
+      ],
+      "width_shrinkage_pct": 47.2,
+      "median_shift_pct_of_prior": 22.5
+    },
+    {
+      "parameter": "salience_crit",
+      "description": "Per-capita daily salience triggering 50% rival pushback",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 0.36651,
+      "prior_90ci": [
+        0.19375,
+        0.69614
+      ],
+      "prior_50iqr": [
+        0.25658,
+        0.52148
+      ],
+      "post_p50": 0.37088,
+      "post_90ci": [
+        0.18996,
+        0.69668
+      ],
+      "post_50iqr": [
+        0.24881,
+        0.50376
+      ],
+      "width_shrinkage_pct": -0.9,
+      "median_shift_pct_of_prior": 0.9
+    },
+    {
+      "parameter": "cib_rate_cold",
+      "description": "Daily upload rate where cold botnets hit CIB hash throttling",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 6712.03897,
+      "prior_90ci": [
+        3257.71283,
+        13804.83488
+      ],
+      "prior_50iqr": [
+        4539.5826,
+        9981.63607
+      ],
+      "post_p50": 6582.19531,
+      "post_90ci": [
+        3277.71351,
+        13555.89988
+      ],
+      "post_50iqr": [
+        4430.15825,
+        9757.62893
+      ],
+      "width_shrinkage_pct": 2.5,
+      "median_shift_pct_of_prior": 1.2
+    },
+    {
+      "parameter": "cib_rate_warm",
+      "description": "Daily upload rate where warmed burners hit CIB throttling",
+      "block": "assumption",
+      "status": "Assumption (unidentified pre-2027)",
+      "prior_p50": 137286.40958,
+      "prior_90ci": [
+        65283.35922,
+        293325.25693
+      ],
+      "prior_50iqr": [
+        91219.43534,
+        207784.30427
+      ],
+      "post_p50": 132391.84466,
+      "post_90ci": [
+        67713.49559,
+        296722.36956
+      ],
+      "post_50iqr": [
+        87768.74561,
+        189132.3259
+      ],
+      "width_shrinkage_pct": -0.4,
+      "median_shift_pct_of_prior": 2.1
+    },
+    {
+      "parameter": "bounty_cpm",
+      "description": "Dark-clipping bounty payout ($ per 1,000 views)",
+      "block": "literature_prior",
+      "status": "Meta-analytic literature prior",
+      "prior_p50": 1.69383,
+      "prior_90ci": [
+        1.02628,
+        2.36749
+      ],
+      "prior_50iqr": [
+        1.32255,
+        2.06865
+      ],
+      "post_p50": 1.68009,
+      "post_90ci": [
+        1.01332,
+        2.38011
+      ],
+      "post_50iqr": [
+        1.22453,
+        2.07659
+      ],
+      "width_shrinkage_pct": -1.9,
+      "median_shift_pct_of_prior": 1.0
+    },
+    {
+      "parameter": "e0_times_attention",
+      "description": "Derived passive in-feed persuasion per view e_0 * a_attn (pp)",
+      "block": "persuasion_calib",
+      "status": "Calibrated (data-updated)",
+      "prior_p50": 0.16464,
+      "prior_90ci": [
+        0.02805,
+        0.94683
+      ],
+      "prior_50iqr": [
+        0.07783,
+        0.35183
+      ],
+      "post_p50": 0.19671,
+      "post_90ci": [
+        0.06195,
+        0.45939
+      ],
+      "post_50iqr": [
+        0.13142,
+        0.28537
+      ],
+      "width_shrinkage_pct": 56.7,
+      "median_shift_pct_of_prior": 3.5
+    }
+  ]
+}

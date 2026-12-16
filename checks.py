@@ -1,19 +1,22 @@
-"""Analytical Verification Suite: 8 exact paper-math vs simulator checks."""
+"""Analytical Verification Suite: 10 exact paper-math vs simulator checks."""
 from __future__ import annotations
 
 import time
 import numpy as np
 
 from model import (
+    BATTLEGROUND_BALLOTS_2024,
     KERNEL_BY_PLAT,
     PLATFORMS,
+    STRATA_N,
     TAUS_BASE,
+    artifact_intensity,
+    battleground_statewide_shift,
     draw_hyper,
     draw_video_batch,
     gamma_saturation,
     mixing_matrix,
     simulate_cascades,
-    simulate_intervention_trajectory,
     too_small_screen,
     unique_clayton,
 )
@@ -114,7 +117,7 @@ def main() -> None:
     exact_shift = float(gamma_saturation(L_push, m_ceil, conc))
     verify("7. Gamma-exposure saturation integral vs 2M-person MC", mc_shift, exact_shift, 0.015)
 
-    # 8. Skipped subcritical videos screen (<10k viewers) + steady-state Friedkin-Johnsen ODE check
+    # 8. Skipped subcritical videos screen (<10k viewers)
     hp = draw_hyper(np.random.default_rng(7))
     v = draw_video_batch(hp, 50_000, rng)
     skip = too_small_screen(v["R"], v["seed"].sum(axis=1))
@@ -130,6 +133,26 @@ def main() -> None:
     if not ok_skip:
         failures.append("8. Skipped videos screen")
     print(f"{'PASS' if ok_skip else 'FAIL'}  8. Skipped videos screen: max of {skip.sum():,} skipped videos reached {max_skip:,.0f} (< 10,000)")
+
+    # 9. Battleground statewide ballot dilution conservation law across 31,938,368 ballots
+    hp_bg = dict(hp, pocket_turnout=0.65, nonpocket_social_share=0.68)
+    test_shifts = np.array([[5.0, 2.0, 0.50]])
+    pocket_votes = STRATA_N[1] * 0.65
+    nonpocket_votes = BATTLEGROUND_BALLOTS_2024 - pocket_votes
+    exact_bg = (pocket_votes * 2.0 + nonpocket_votes * 0.68 * 0.50) / BATTLEGROUND_BALLOTS_2024
+    verify("9a. Statewide battleground ballot dilution identity",
+           float(battleground_statewide_shift(test_shifts, hp_bg)[0]), exact_bg, 1e-12)
+    verify("9b. Full-social uniform shift invariance (psi=1)",
+           float(battleground_statewide_shift(np.array([[1.4, 1.4, 1.4]]), dict(hp_bg, nonpocket_social_share=1.0))[0]),
+           1.4, 1e-12)
+
+    # 10. Diffusion clock: no-RSI exponential limit & single-shot I2V ratio identity
+    a_no_rsi = float(artifact_intensity(2028.5, hp, curated=False, i2v=False, rsi_enabled=False))
+    verify("10a. No-RSI pure DiT exponential decay identity",
+           a_no_rsi, hp["a_2026"] * np.exp(-hp["kappa_base"] * 2.5), 1e-12)
+    a_i2v_single = float(artifact_intensity(2028.5, hp, curated=False, i2v=True, rsi_enabled=False))
+    verify("10b. Single-shot keyframe I2V exact ratio identity",
+           a_i2v_single / a_no_rsi, hp["i2v_factor"], 1e-12)
 
     print(f"\nCompleted all analytical checks in {time.time() - t0:.1f} s ({len(failures)} failures).")
     if failures:
