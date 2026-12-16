@@ -8,7 +8,7 @@ Unwarned human detection of VLM-curated AI video in social feeds falls below coi
 
 ![Diffusion Clock and 2028 Dose Frontier](figs/fig1_diffusion_and_frontier.png)
 
-*Left: Attacker best-of-$M$ VLM filtering + keyframe I2V reaches unwarned feed indistinguishability ~11 months ahead of forensic replay tests. Right: Even at `15k` peak clips/day (`~$57M`), full-stack swing-pocket shift reaches `+1.44 pp` (`78% > 0.86 pp`); VLM comment swarms add `+20% to +42%` net persuasion via loop-retention and bandwagon cues.*
+*Left: Attacker best-of-M VLM filtering + keyframe I2V reaches unwarned feed indistinguishability ~11 months ahead of forensic replay tests. Right: Even at `15k` peak clips/day (`~$57M`), full-stack swing-pocket shift reaches `+1.44 pp` (`78% > 0.86 pp`); VLM comment swarms add `+20% to +42%` net persuasion via loop-retention and bandwagon cues.*
 
 ![Governance Asymmetry and Empirical Calibration](figs/fig2_governance_and_calibration.png)
 
@@ -18,50 +18,81 @@ Unwarned human detection of VLM-curated AI video in social feeds falls below coi
 
 ## Math
 
-### 1. RSI-Diffusion Perceptual Clock & Best-of-$M$ Curation
-Frontier single-shot artifact intensity $a_{\text{raw}}(t)$ decays at baseline DiT rate $\kappa_0$ plus VLM-critic post-training acceleration $\kappa_{\text{RSI}}$ after $t_{\text{RSI}}$, while falling generation cost $c_1(t)$ permits best-of-$M(t)$ VLM rejection sampling and keyframe conditioning ($\xi_{\text{I2V}}$):
+### 1. RSI-Diffusion Perceptual Clock & Best-of-M Curation
 
-$$a_{\text{raw}}(t) = a_{2026}\exp\!\left[-\kappa_0(t-2026) - \kappa_{\text{RSI}}\Delta\Big(\operatorname{softplus}\!\tfrac{t-t_{\text{RSI}}}{\Delta} - \operatorname{softplus}\!\tfrac{2026-t_{\text{RSI}}}{\Delta}\Big)\right], \qquad a_{\text{cur}}(t) = \xi_{\text{I2V}}\,a_{\text{raw}}(t)\,M(t)^{-\eta}$$
+Frontier single-shot artifact intensity $a_{\mathrm{raw}}(t)$ decays at baseline DiT rate $\kappa_0$ plus VLM-critic post-training acceleration $\kappa_{\mathrm{RSI}}$ after $t_{\mathrm{RSI}}$, while falling generation cost $c_1(t)$ permits VLM rejection sampling over $M(t)$ candidates and keyframe conditioning ($\xi_{\mathrm{I2V}}$):
 
-$$J_\psi(t) = 2\Phi\!\left(\frac{\psi\,a_{\text{cur}}(t)}{2}\right) - 1, \qquad \psi = \begin{cases} 1 & \text{warned forensic replay} \\ \nu_{\text{feed}} \in [0.22, 0.42] & \text{unwarned feed scroll} \end{cases}$$
+$$
+a_{\mathrm{raw}}(t) = a_{2026}\exp\left[-\kappa_0(t - 2026) - \kappa_{\mathrm{RSI}}\Delta\left(\mathrm{softplus}\left(\frac{t - t_{\mathrm{RSI}}}{\Delta}\right) - \mathrm{softplus}\left(\frac{2026 - t_{\mathrm{RSI}}}{\Delta}\right)\right)\right]
+$$
+
+$$
+a_{\mathrm{cur}}(t) = \xi_{\mathrm{I2V}} a_{\mathrm{raw}}(t) M(t)^{-\eta}, \qquad J_\psi(t) = 2\Phi\left(\frac{\psi a_{\mathrm{cur}}(t)}{2}\right) - 1
+$$
+
+where $\psi = 1$ under warned multi-replay forensic study and $\psi = \nu_{\mathrm{feed}} \in [0.22, 0.42]$ under unwarned single-pass feed scroll.
 
 ### 2. Multi-Platform Recommender Cascade & Clayton-Copula Overlap
-For video $v$ across platforms $k \in \{1,\dots,6\}$ and response-delay classes $j \in \{1,\dots,4\}$ ($\rho_j = e^{-\Delta t / \tau_j}$), pending impressions $a_{v,k,j}$ release through cross-platform mixing $M$, finite topic-pool depletion $C_{v,k}$, freshness decay $\tau_{\text{fresh},k}$, and Gamma-dispersed onward branching ($k_d$):
 
-$$I_{v,k}(t) = \sum_{m=1}^6 \sum_{j=1}^4 a_{v,m,j}(t)(1-\rho_j)M_{mk}, \qquad \Delta E_{v,k}(t) \sim \operatorname{Poisson}\!\left((C_{v,k}-E_{v,k})\big(1 - e^{-I_{v,k}/C_{v,k}}\big)\right)$$
+For video $v$ across platforms $k \in \{1,\dots,6\}$ and response-delay classes $j \in \{1,\dots,4\}$ ($\rho_j = e^{-\Delta t / \tau_j}$), pending impressions $a_{v,k,j}$ release through cross-platform mixing $M$, finite topic-pool depletion $C_{v,k}$, freshness decay $\tau_{\mathrm{fresh},k}$, and Gamma-dispersed onward branching ($k_d$):
 
-$$\Delta a_{v,k,j}(t) = w_{k,j}\,\operatorname{Gamma}\!\left(\Delta E_{v,k}\,k_d,\; \frac{R_v\,(1 - \delta\,c_v(t))\,e^{-\max(t-18,0)/\tau_{\text{fresh},k}}}{k_d}\right)$$
+$$
+I_{v,k}(t) = \sum_{m=1}^6 \sum_{j=1}^4 a_{v,m,j}(t)(1 - \rho_j)M_{mk}, \qquad \Delta E_{v,k}(t) \sim \mathrm{Poisson}\left((C_{v,k} - E_{v,k})\left(1 - e^{-I_{v,k}/C_{v,k}}\right)\right)
+$$
 
-Distinct people across correlated platforms follow a Clayton survival copula ($\theta_{\text{cop}} > 0$), which preserves exact single-platform marginals and spans independence ($\theta_{\text{cop}}\to 0^+$) to complete heavy-user overlap ($\theta_{\text{cop}}\to\infty$):
+$$
+\Delta a_{v,k,j}(t) = w_{k,j} \mathrm{Gamma}\left(\Delta E_{v,k} k_d, \frac{R_v(1 - \delta c_v(t))e^{-\max(t - 18, 0)/\tau_{\mathrm{fresh},k}}}{k_d}\right)
+$$
 
-$$U(\mathbf{E}) = P\left[1 - \left(\sum_{k=1}^6 \left(1 - \frac{E_k}{P}\right)^{-\theta_{\text{cop}}} - 5\right)^{-1/\theta_{\text{cop}}}\right]$$
+Distinct people across correlated platforms follow a Clayton survival copula ($\theta_{\mathrm{cop}} \gt 0$), which preserves exact single-platform marginals and spans independence ($\theta_{\mathrm{cop}} \to 0^+$) to complete heavy-user overlap ($\theta_{\mathrm{cop}} \to \infty$):
+
+$$
+U(\mathbf{E}) = P\left[1 - \left(\sum_{k=1}^6 \left(1 - \frac{E_k}{P}\right)^{-\theta_{\mathrm{cop}}} - 5\right)^{-1/\theta_{\mathrm{cop}}}\right]
+$$
 
 ### 3. Warmed Burners, Comment-Pod Loop Lift, & Feed-Slot Conservation
-Account warm-up trust $\omega_g$ (`cold_bot` $\ll 1$, `covert_state` $< 1$, `warmed_bounty` $> 1$), first-10-minute VLM comment-pod loop completion $b_{\text{pod}}$, AI hook selection $\Lambda_{\text{AI}}(t)$, and CIB duplicate suppression $D_{\text{CIB}}(r) = (1 + r/r_{\text{CIB},g})^{-\zeta}$ scale cascade reach; parasitic comment hijacking adds exposures $x^{\text{para}}(r)$ on organic viral threads. Per-capita daily exposures in US stratum $p \in \{\text{Elite } 2.5\text{M},\; \text{Swing } 18\text{M},\; \text{Mass } 229.5\text{M}\}$ obey a Michaelis–Menten recommender feed-slot cap $\bar{s}_p$:
 
-$$R_v = R_{0,v}\,\omega_g^{\alpha}\left(1 + \beta_{\text{loop}}\frac{b_{\text{pod}}}{1+b_{\text{pod}}}\right)\Lambda_{\text{AI}}(t)\,D_{\text{CIB}}(r), \qquad x_p(t) = \frac{x^{\text{raw}}_p(t)}{1 + x^{\text{raw}}_p(t)/\bar{s}_p}$$
+Account warm-up trust $\omega_g$ (`cold_bot` $\omega_g \ll 1$, `covert_state` $\omega_g \lt 1$, `warmed_bounty` $\omega_g \gt 1$), first-10-minute VLM comment-pod loop completion $b_{\mathrm{pod}}$, AI hook selection $\Lambda_{\mathrm{AI}}(t)$, and CIB duplicate suppression $D_{\mathrm{CIB}}(r) = (1 + r/r_{\mathrm{CIB},g})^{-\zeta}$ scale cascade reach; parasitic comment hijacking adds exposures $x^{\mathrm{para}}(r)$ on organic viral threads. Per-capita daily exposures in US stratum $p \in \{1, 2, 3\}$ (`2.5M` Elite, `18M` Swing Pockets, `229.5M` General Mass) obey a Michaelis–Menten recommender feed-slot cap $\bar{s}_p$:
+
+$$
+R_v = R_{0,v} \omega_g^{\alpha}\left(1 + \beta_{\mathrm{loop}}\frac{b_{\mathrm{pod}}}{1 + b_{\mathrm{pod}}}\right)\Lambda_{\mathrm{AI}}(t) D_{\mathrm{CIB}}(r), \qquad x_p(t) = \frac{x^{\mathrm{raw}}_p(t)}{1 + x^{\mathrm{raw}}_p(t)/\bar{s}_p}
+$$
 
 ### 4. Persuasion, Post-Truth Cynicism, & Salience Counter-Framing
-Effective shift per exposure combines base effect $e_0$, scroll-past attention $a_{\text{attn}}$, spotting/labeling discounts ($\phi_s, \phi_\ell$), VLM comment-section bandwagon lift $\gamma_{\text{bw}}$ (or clone-bot reactance $-\gamma_{\text{react}}$), adaptive post-truth epistemic cynicism $\tau_{\text{trust}}(t) = \tau_\infty + (1-\tau_\infty)e^{-\lambda_c \Sigma_{\text{AI}}(t)}$, and Chong–Druckman competitive counter-framing $\chi_p(t)$ triggered by stratum salience $\mathcal{S}_p(t)$:
 
-$$e_{\text{eff}}(t) = e_0\,a_{\text{attn}}\big(1 - \phi_s J_{\text{feed}}(t)\big)\big(1 - \phi_\ell \ell_{\text{plat}}(t)\big)\tau_{\text{trust}}(t)\left(1 + \gamma_{\text{bw}}\frac{b_{\text{pod}}}{1+b_{\text{pod}}}\right)$$
+Effective shift per exposure combines base effect $e_0$, scroll-past attention $a_{\mathrm{attn}}$, spotting and labeling discounts ($\phi_s, \phi_\ell$), VLM comment-section bandwagon lift $\gamma_{\mathrm{bw}}$ (or clone-bot reactance $-\gamma_{\mathrm{react}}$), adaptive post-truth epistemic cynicism $\tau_{\mathrm{trust}}(t) = \tau_\infty + (1 - \tau_\infty)e^{-\lambda_c \Sigma_{\mathrm{AI}}(t)}$, and Chong–Druckman competitive counter-framing $\chi_p(t)$ triggered by stratum salience $\mathcal{S}_p(t)$:
 
-$$\chi_p(t) = \chi_0(t) + \big(1-\chi_0(t)\big)\,\chi_{\max}\,\psi_{\text{stealth}}\frac{\mathcal{S}_p(t)^{\nu}}{\mathcal{S}_{\text{crit}}^{\nu} + \mathcal{S}_p(t)^{\nu}}, \qquad x^{\text{net}}_p(t) = x_p(t)\big(1 - \chi_p(t)\big)$$
+$$
+e_{\mathrm{eff}}(t) = e_0 a_{\mathrm{attn}}\left(1 - \phi_s J_{\mathrm{feed}}(t)\right)\left(1 - \phi_\ell \ell_{\mathrm{plat}}(t)\right)\tau_{\mathrm{trust}}(t)\left(1 + \gamma_{\mathrm{bw}}\frac{b_{\mathrm{pod}}}{1 + b_{\mathrm{pod}}}\right)
+$$
+
+$$
+\chi_p(t) = \chi_0(t) + \left(1 - \chi_0(t)\right)\chi_{\max}\psi_{\mathrm{stealth}}\frac{\mathcal{S}_p(t)^{\nu}}{\mathcal{S}_{\mathrm{crit}}^{\nu} + \mathcal{S}_p(t)^{\nu}}, \qquad x^{\mathrm{net}}_p(t) = x_p(t)\left(1 - \chi_p(t)\right)
+$$
 
 ### 5. Dual-Timescale Decay, Friedkin–Johnsen Social Proof, & Saturation
+
 Fast persuasion stock $F_p$ (half-life $h \approx 3.4\text{ d}$) and slow associative memory $S_p$ (share $\rho$, half-life $H$) couple across strata via Friedkin–Johnsen peer matrix $W$ and saturate under Gamma exposure concentration $c_p$ at individual ceiling $m_p$:
 
-$$F_p(t+\Delta t) = 2^{-\Delta t/h}F_p(t) + \kappa_f x^{\text{net}}_p(t), \qquad S_p(t+\Delta t) = 2^{-\Delta t/H}S_p(t) + \kappa_s x^{\text{net}}_p(t)$$
+$$
+F_p(t + \Delta t) = 2^{-\Delta t/h}F_p(t) + \kappa_f x^{\mathrm{net}}_p(t), \qquad S_p(t + \Delta t) = 2^{-\Delta t/H}S_p(t) + \kappa_s x^{\mathrm{net}}_p(t)
+$$
 
-$$\tilde{\mathbf{L}}(t) = (I - \lambda_{\text{FJ}} W)^{-1}(1 - 0.55\lambda_{\text{FJ}})\,e_{\text{eff}}(t)\Big[(1-\rho)\mathbf{F}(t) + \rho\mathbf{S}(t)\Big], \qquad \Delta y_p(t) = m_p\left[1 - \left(1 + \frac{\tilde{L}_p(t)}{c_p m_p}\right)^{-c_p}\right]$$
+$$
+\tilde{\mathbf{L}}(t) = (I - \lambda_{\mathrm{FJ}} W)^{-1}(1 - 0.55\lambda_{\mathrm{FJ}}) e_{\mathrm{eff}}(t)\left[(1 - \rho)\mathbf{F}(t) + \rho\mathbf{S}(t)\right]
+$$
+
+$$
+\Delta y_p(t) = m_p\left[1 - \left(1 + \frac{\tilde{L}_p(t)}{c_p m_p}\right)^{-c_p}\right]
+$$
 
 ---
 
 ## Limitations
 
-- Platforms do not publish internal device-graph, SIM-farm, or shadowban telemetry, so CIB suppression thresholds ($r_{\text{CIB},g}$) are inferred indirectly from public takedowns and covert campaign view totals.
+- Platforms do not publish internal device-graph, SIM-farm, or shadowban telemetry, so CIB suppression thresholds ($r_{\mathrm{CIB},g}$) are inferred indirectly from public takedowns and covert campaign view totals.
 - Baseline cascade tails are anchored to random organic samples of TikTok and YouTube (`TokStats` 2026, `TubeStats` 2024) because no random sample of covert AI-political clips exists.
-- Scroll-past feed attention ($a_{\text{attn}}$) and multi-month associative persistence ($\rho, H$) for subtle un-fact-checkable clips carry the widest parameter uncertainty and dominate the 90% credible width.
+- Scroll-past feed attention ($a_{\mathrm{attn}}$) and multi-month associative persistence ($\rho, H$) for subtle un-fact-checkable clips carry the widest parameter uncertainty and dominate the 90% credible width.
 - The posterior hits `15/16` held-out real-world benchmarks; its sole miss under-predicts 2016 IRA Facebook reach (`77M` median, `55M–99M` vs `126M` served), where paid micro-targeted Page-like ads built concentrated repeat-sharing communities over two years.
 - Post-2027 System-1 affective floor ($\tau_\infty$) under universal AI-feed skepticism has never been measured longitudinally, because no electorate has yet lived inside a `J < 2 pp` video environment.
 - Offline shocks (debates, recessions, wars, frontier AI accidents) are excluded and can dwarf or amplify feed-driven margin shifts.
