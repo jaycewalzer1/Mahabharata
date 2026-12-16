@@ -88,6 +88,59 @@ $$
 
 ---
 
+## Worked Calculation (Representative Median Draw)
+
+Plugging the central posterior draw (`thresholds.py` → `out/thresholds.json`) directly into Equations 1–5 reproduces every headline figure step by step:
+
+1. **Undetectability crossing (`2027 Q2`):** From $a_{2026} = 1.033$ (`39.5 pp` warned raw T2V edge), DiT + VLM-critic decay ($\kappa_0 = 0.435\text{ yr}^{-1}$, $\kappa_{\mathrm{RSI}} = 0.945\text{ yr}^{-1}$ after $t_{\mathrm{RSI}} = 2026.87$) yields $a_{\mathrm{raw}}(2027.34) = 0.352$. Keyframe I2V ($\xi_{\mathrm{I2V}} = 0.866$) and VLM filtering across $M = 14.2$ candidates ($14.22^{-0.270} = 0.488$) reduce artifacts to $a_{\mathrm{cur}} = 0.866 \times 0.352 \times 0.488 = 0.149$. Under unwarned feed scrutiny ($\nu_{\mathrm{feed}} = 0.357$):
+
+$$
+J_{\mathrm{feed}}(2027.34) = 2\Phi\left(\frac{0.357 \times 0.149}{2}\right) - 1 = 0.0212 \text{ (2.12 pp)}
+$$
+
+which crosses `2.00 pp` at $t^* = 2027.38$ (**May 2027**) and drops to `0.20 pp` by `Nov 2028` (warned forensic replay crosses `2.00 pp` at $t^* = 2028.05$, **Jan 2028**).
+
+2. **Daily swing-pocket exposures (`Nov 2028` surge, $r = 44,393$ clips/day):** With organic US reach $\mu_{\mathrm{US}} = 5,016$ unique viewers/clip, warmed burner lift $\omega_{\mathrm{warm}}^{1.18} = 1.928^{1.18} = 2.169$, CIB hash throttling $D_{\mathrm{CIB}} = (1 + 44,393/62,374)^{-0.55} = 0.744$, AI hook lift $\Lambda_{\mathrm{AI}} = 1.304$, and VLM comment-pod loop lift $\Lambda_{\mathrm{loop}} = 1 + 0.395(1.2/2.2) = 1.215$, raw US exposures hit $569.4\text{M/day}$ plus $6.2\text{M/day}$ parasitic viral-thread comment views ($575.6\text{M/day}$ total). Niche routing ($\xi_{\mathrm{pocket}} = 7.65$) sends `36.85%` into the `18M` swing pocket ($11.78$ per person per day uncapped), which the daily feed-slot cap ($\bar{s}_2 = 3.054$ per day) throttles to:
+
+$$
+x_{\mathrm{swing}} = \frac{11.783}{1 + 11.783 / 3.054} = 2.425 \text{ realized exposures/person/day}
+$$
+
+3. **Rival cancellation & effective persuasion per view:** General-election salience ($S_{\mathrm{eff}} = 4.49$ vs $S_{\mathrm{crit}} = 0.326$) triggers Chong–Druckman counter-campaign cancellation of $\chi = 62.0\%$, leaving $x_{\mathrm{net,swing}} = 2.425(1 - 0.620) = 0.921$ per day. Multiplying full-ad vote shift ($e_0 = 0.568\mathrm{\ pp}$), scroll-past attention ($a_{\mathrm{attn}} = 0.300$), near-zero spotting/labeling loss ($0.997$), post-truth cynicism discount ($\tau_{\mathrm{trust}} = 0.867$), and VLM comment bandwagon lift ($\Lambda_{\mathrm{norm}} = 1 + 0.438(1.2/2.2) = 1.239$) gives:
+
+$$
+e_{\mathrm{eff}} = 0.568 \times 0.300 \times 0.997 \times 0.867 \times 1.239 = 0.1825 \text{ pp/exposure}
+$$
+
+4. **Accumulated shift & total cost:** Integrating fast decay ($h = 4.33\text{ d}$, weight $0.9869$) + slow associative memory ($\rho = 0.0131$, $H = 686\text{ d}$) across the 2027–2028 ramp with Friedkin–Johnsen peer reinforcement ($\lambda_{\mathrm{FJ}} = 0.228$) yields coupled linear push $\tilde{L}_{\mathrm{swing}} = 2.13\text{ pp}$. Gamma exposure concentration ($c_2 = 0.296$, ceiling $m = 12.89\text{ pp}$) gives:
+
+$$
+\Delta y_{\mathrm{swing}}(\text{Nov 2028}) = 12.89\left[1 - \left(1 + \frac{2.13}{0.296 \times 12.89}\right)^{-0.296}\right] = \mathbf{+1.905\text{ pp}}
+$$
+
+(`+0.748 pp` national average across `250M` adults). Across `132B` realized views (`$1.43` bounty CPM $\times 0.65$ effective payout share + `$0.15`/clip diffusion synthesis + burner churn + VLM comment inference), total 2027–2028 spend is **`$132.0M`**.
+
+---
+
+## Critical Thresholds for Flipping the Result
+
+![Critical Tipping Thresholds](figs/fig3_tipping_thresholds.png)
+
+*Posterior median Nov 2028 swing-pocket shift across single-parameter sweeps at a `30k` peak clips/day (`~$96M`) state benchmark against the 2024 (`0.86 pp`) and 2020 (`0.32 pp`) Electoral College tipping thresholds.*
+
+| Variable / Operational Lever | Threshold to Flip `2020` Margin (`+0.32 pp`) | Threshold to Flip `2024` Margin (`+0.86 pp`) | Current Empirical Regime |
+|---|---|---|---|
+| **Peak upload rate & budget (50% odds)** | `1,080` clips/day (`$5.3M`) | `4,840` clips/day (`$21.9M`) | Within mid-tier PAC / state IO budget |
+| **Peak upload rate & budget (80% / 90% odds)** | `2,585` clips/day (`$12.2M`, 80%) | `16,790` / `47,450` clips/day (`$62.5M` / `$132.2M`) | Well below major state intelligence spend |
+| **VLM comment-bot swarms (tie-breaker)** | Cuts required clips by `~38%` | Drops `0.86 pp` threshold from `8,795` to `5,297` clips/day | Decisive between `5.3k` and `8.8k` clips/day |
+| **Account warm-up trust ($\omega_g$, at `30k`/day)** | Flips even at $\omega_g \approx 0.12$ | Requires $\omega_g \ge 0.44$ | *Spamouflage* `0.05–0.14` (fails); warmed burners `1.65–2.75` (flips) |
+| **Scroll-past feed attention ($a_{\mathrm{attn}}$, at `30k`/day)** | Requires $a_{\mathrm{attn}} \ge 3.5\%$ of full ad | Requires $a_{\mathrm{attn}} \ge 10.2\%$ of full ad | 8s avg watch vs 30s ad sits at `12%–52%` |
+| **Pocket exposure dispersion ($c_2$, at `30k`/day)** | Flips down to $c_2 \approx 0.012$ | Requires $c_2 \ge 0.051$ | Below `0.051`, top `1%` heavy users saturate early |
+| **Hardware C2PA provenance ($\ell_{\mathrm{C2PA}}$, defense)** | Needs `>96%` alone to drop `<0.32 pp` | Stops `0.86 pp` flip at $\ell_{\mathrm{C2PA}} \ge 76.2\%$ | Unmandated today (`<15%` after metadata stripping) |
+| **Burner/pod graph suppression (defense)** | Needs `>95%` alone to drop `<0.32 pp` | Stops `0.86 pp` flip at $\ge 83.0\%$ suppression | Combined with C2PA cuts shift to **`+0.26 pp`** |
+
+---
+
 ## Limitations
 
 - Platforms do not publish internal device-graph, SIM-farm, or shadowban telemetry, so CIB suppression thresholds ($r_{\mathrm{CIB},g}$) are inferred indirectly from public takedowns and covert campaign view totals.
@@ -107,5 +160,6 @@ uv run python pool_data.py                             # pool 580 empirical reco
 uv run python checks.py                                # 8 exact closed-form math proofs vs simulator
 uv run python calibrate.py --draws 1400 --workers 9    # ABC posterior + 16-benchmark out-of-sample scorecard
 uv run python simulate.py                              # 2025-2030 Monte Carlo trajectories & ablations
-uv run python plots.py                                 # render figs/*.png and figs/mahabharata.gif
+uv run python thresholds.py                            # worked median-draw arithmetic & critical flip thresholds
+uv run python plots.py                                 # render Nature-style figs/*.png and figs/mahabharata.gif
 ```

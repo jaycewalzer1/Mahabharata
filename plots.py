@@ -10,7 +10,8 @@ Adheres strictly to Nature figure production standards:
 Writes:
   1. figs/fig1_diffusion_and_frontier.png
   2. figs/fig2_governance_and_calibration.png
-  3. figs/mahabharata.gif
+  3. figs/fig3_tipping_thresholds.png
+  4. figs/mahabharata.gif
 """
 from __future__ import annotations
 
@@ -480,12 +481,106 @@ def make_system_gif(npz: dict, sim: dict, pooled: dict) -> None:
     print(f"Wrote Nature-style animated figure -> figs/mahabharata.gif ({len(frames)} frames, {size_mb:.2f} MB)")
 
 
+def make_threshold_figure(thresh: dict) -> None:
+    """Render figs/fig3_tipping_thresholds.png in strict Nature Portfolio style."""
+    FIGS.mkdir(exist_ok=True)
+    apply_nature_rc()
+
+    sweeps = thresh["tipping_thresholds"]["parameter_thresholds_for_086pp_at_30k_clips_day"]["sweeps"]
+    fig, axes = plt.subplots(1, 3, figsize=(9.6, 3.35), dpi=350)
+    fig.patch.set_facecolor("white")
+    ax1, ax2, ax3 = axes
+    style_nature_ax(ax1, "a", (-0.16, 1.04))
+    style_nature_ax(ax2, "b", (-0.16, 1.04))
+    style_nature_ax(ax3, "c", (-0.16, 1.04))
+
+    # Panel a: Account warm-up trust (omega_g) & Pocket dispersion (c_pocket)
+    om_x = np.array(sweeps["omega"]["grid"])
+    om_y = np.array(sweeps["omega"]["median_shift_pp"])
+    ax1.plot(om_x, om_y, "-o", color=NPG_RED, lw=1.55, ms=2.8, label="Account warm-up trust, ω_g")
+
+    ax1.axhline(0.86, color=INK, lw=0.70, ls="--")
+    ax1.axhline(0.32, color=MUTED, lw=0.60, ls=":")
+    om_star = thresh["tipping_thresholds"]["parameter_thresholds_for_086pp_at_30k_clips_day"]["account_warmup_omega_min"]
+    ax1.plot([om_star, om_star], [0, 0.86], color=NPG_RED, lw=0.70, ls=":")
+    ax1.plot(om_star, 0.86, "o", mfc="white", mec=NPG_RED, mew=1.2, ms=4.8, zorder=6)
+    ax1.axvspan(0.05, 0.16, color="#E5E7EB", alpha=0.8, lw=0)
+    ax1.text(0.18, 0.16, "Cold bots\n(0.05–0.14)", fontsize=6.6, color=MUTED)
+    ax1.text(om_star + 0.07, 0.62, f"Flip threshold\nω* = {om_star:.2f}", fontsize=6.8, color=NPG_RED)
+    ax1.text(2.55, 0.91, "2024 (0.86 pp)", fontsize=6.6, color=INK, ha="right")
+
+    ax1.set_xlim(0.0, 2.65)
+    ax1.set_ylim(0, 2.15)
+    ax1.set_xlabel(r"Account warm-up trust multiplier, $\omega_g$")
+    ax1.set_ylabel("Nov 2028 swing-pocket shift (pp)")
+
+    # Panel b: Scroll-past feed attention (a_attn) & Pocket exposure dispersion (c_pocket)
+    at_x = np.array(sweeps["attention"]["grid"]) * 100.0
+    at_y = np.array(sweeps["attention"]["median_shift_pp"])
+    co_x = np.array(sweeps["conc"]["grid"]) * 100.0  # mapped to 0-90 scale for dual comparison? Keep clean separate x:
+    ax2.plot(at_x, at_y, "-o", color=NPG_BLUE, lw=1.55, ms=2.8, label="Feed attention weight, a_attn")
+    ax2.axhline(0.86, color=INK, lw=0.70, ls="--")
+    ax2.axhline(0.32, color=MUTED, lw=0.60, ls=":")
+
+    at_star = thresh["tipping_thresholds"]["parameter_thresholds_for_086pp_at_30k_clips_day"]["feed_attention_min"] * 100.0
+    at_032 = thresh["tipping_thresholds"]["parameter_thresholds_for_086pp_at_30k_clips_day"]["thresholds_032pp"]["attention"] * 100.0
+    ax2.plot([at_star, at_star], [0, 0.86], color=NPG_BLUE, lw=0.70, ls=":")
+    ax2.plot(at_star, 0.86, "o", mfc="white", mec=NPG_BLUE, mew=1.2, ms=4.8, zorder=6)
+    ax2.text(at_star + 1.5, 0.56, f"2024 flip:\na* = {at_star:.1f}%", fontsize=6.8, color=NPG_BLUE)
+    ax2.plot(at_032, 0.32, "s", mfc="white", mec=MUTED, mew=1.0, ms=4.0, zorder=6)
+    ax2.text(at_032 + 1.2, 0.11, f"2020: {at_032:.1f}%", fontsize=6.5, color=MUTED)
+    ax2.text(54.0, 0.92, "2024 (0.86 pp)", fontsize=6.6, color=INK, ha="right")
+
+    ax2.set_xlim(0, 56)
+    ax2.set_ylim(0, 3.15)
+    ax2.set_xlabel("Scroll-past feed attention (% of full ad)")
+    ax2.set_ylabel("Nov 2028 swing-pocket shift (pp)")
+
+    # Panel c: Platform defense thresholds to STOP a 30k/day attack (< 0.86 pp)
+    c2_x = np.array(sweeps["c2pa"]["grid"]) * 100.0
+    c2_y = np.array(sweeps["c2pa"]["median_shift_pp"])
+    # Convert pod_surv to Takedown/suppression % = (1 - pod_surv) * 100
+    tk_x = (1.0 - np.array(sweeps["pod_surv"]["grid"])) * 100.0
+    tk_y = np.array(sweeps["pod_surv"]["median_shift_pp"])
+    order = np.argsort(tk_x)
+    tk_x, tk_y = tk_x[order], tk_y[order]
+
+    ax3.plot(c2_x, c2_y, "-o", color=NPG_NAVY, lw=1.50, ms=2.7, label="Hardware C2PA provenance (%)")
+    ax3.plot(tk_x, tk_y, "--s", color=NPG_TEAL, lw=1.50, ms=2.7, label="Burner/pod graph suppression (%)")
+    ax3.axhline(0.86, color=INK, lw=0.70, ls="--")
+    ax3.axhline(0.32, color=MUTED, lw=0.60, ls=":")
+
+    c2_star = thresh["tipping_thresholds"]["parameter_thresholds_for_086pp_at_30k_clips_day"]["c2pa_provenance_coverage_to_stop"] * 100.0
+    tk_star = (1.0 - thresh["tipping_thresholds"]["parameter_thresholds_for_086pp_at_30k_clips_day"]["account_pod_survival_max_to_stop"]) * 100.0
+    ax3.plot(c2_star, 0.86, "o", mfc="white", mec=NPG_NAVY, mew=1.2, ms=4.8, zorder=6)
+    ax3.plot(tk_star, 0.86, "s", mfc="white", mec=NPG_TEAL, mew=1.2, ms=4.5, zorder=6)
+    ax3.annotate(f"C2PA ≥ {c2_star:.0f}%", xy=(c2_star, 0.86), xytext=(-58, -24),
+                 textcoords="offset points", fontsize=6.7, color=NPG_NAVY,
+                 arrowprops=dict(arrowstyle="->", color=NPG_NAVY, lw=0.55))
+    ax3.annotate(f"Graph ban ≥ {tk_star:.0f}%", xy=(tk_star, 0.86), xytext=(-12, 34),
+                 textcoords="offset points", fontsize=6.7, color=NPG_TEAL, ha="center",
+                 arrowprops=dict(arrowstyle="->", color=NPG_TEAL, lw=0.55))
+
+    ax3.set_xlim(0, 100)
+    ax3.set_ylim(0, 2.05)
+    ax3.set_xlabel("Platform defense coverage or suppression (%)")
+    ax3.set_ylabel("Nov 2028 swing-pocket shift (pp)")
+    ax3.legend(loc="lower left", fontsize=6.6, handlelength=1.6, labelspacing=0.25)
+
+    fig.subplots_adjust(left=0.065, right=0.985, bottom=0.16, top=0.90, wspace=0.28)
+    fig.savefig(FIGS / "fig3_tipping_thresholds.png", dpi=350, facecolor="white")
+    plt.close(fig)
+    print("Wrote Nature-style threshold figure -> figs/fig3_tipping_thresholds.png")
+
+
 def main() -> None:
     npz = dict(np.load(OUT / "trajectories.npz"))
     sim = json.loads((OUT / "simulation_results.json").read_text())
     score = json.loads((OUT / "scorecard.json").read_text())
     pooled = json.loads((HERE / "data" / "pooled_priors.json").read_text())
     make_static_figures(npz, sim, score, pooled)
+    if (OUT / "thresholds.json").exists():
+        make_threshold_figure(json.loads((OUT / "thresholds.json").read_text()))
     make_system_gif(npz, sim, pooled)
 
 
