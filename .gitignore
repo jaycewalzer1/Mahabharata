@@ -1,9 +1,4 @@
 .venv/
 __pycache__/
 .DS_Store
-# Big, and made again by the scripts (README "Run it").
-out/draws/
 out/*.npz
-out/short.mp4
-out/short.html
-out/visualization.artifact.html

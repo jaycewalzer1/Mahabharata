@@ -1,0 +1,225 @@
+{
+  "total_empirical_records": 580,
+  "believe_unlabelled": {
+    "mean": 0.415,
+    "se": 0.0905,
+    "tau": 0.1803,
+    "pred_sd": 0.2017,
+    "i2": 0.9942,
+    "k": 4
+  },
+  "vote_shift_full_ad_pp": {
+    "mean": 1.1793,
+    "se": 0.249,
+    "tau": 0.4473,
+    "pred_sd": 0.5119,
+    "i2": 0.8646,
+    "k": 4
+  },
+  "issue_video_shift_pp": {
+    "mean": 6.1766,
+    "se": 1.5362,
+    "tau": 2.9132,
+    "pred_sd": 3.2934,
+    "i2": 0.9169,
+    "k": 4
+  },
+  "fast_half_life": {
+    "median_days": 3.39,
+    "log_sd": 0.886,
+    "k": 4
+  },
+  "correction_reshare_damp": {
+    "mean": 0.4226,
+    "sd": 0.1521
+  },
+  "label_belief_reduction": {
+    "mean": 0.302,
+    "sd": 0.0976
+  },
+  "correction_delay_hours_range": [
+    14.3,
+    23.0
+  ],
+  "comment_bandwagon_cohen_d": {
+    "mean": 0.323,
+    "se": 0.0527,
+    "tau": 0.0,
+    "pred_sd": 0.0527,
+    "i2": 0.0,
+    "k": 2
+  },
+  "unwarned_scrutiny_ratio_range": [
+    0.14,
+    0.38
+  ],
+  "competitive_cancellation": {
+    "mean": 0.72,
+    "sd": 0.1
+  },
+  "bounty_cpm_usd": {
+    "median": 1.25,
+    "low": 0.8,
+    "high": 2.5
+  },
+  "account_5wk_removal": {
+    "mean_pct": 50.4,
+    "by_platform": {
+      "tiktok": 4,
+      "instagram": 22,
+      "youtube": 55,
+      "x": 82
+    }
+  },
+  "frontier_detection_points": [
+    {
+      "year": 2020.4,
+      "net": 32.0,
+      "se": 2.2,
+      "label": "Groh '20 (DFDC)",
+      "kind": "all_mean"
+    },
+    {
+      "year": 2020.8,
+      "net": 15.2,
+      "se": 1.6,
+      "label": "K\u00f6bis '21 (hard DFDC)",
+      "kind": "frontier"
+    },
+    {
+      "year": 2023.7,
+      "net": 1.4,
+      "se": 1.4,
+      "label": "Cooke '24 (pre-Sora)",
+      "kind": "mixed_av"
+    },
+    {
+      "year": 2025.6,
+      "net": 20.0,
+      "se": 4.2,
+      "label": "Sarfraz '25 (all)",
+      "kind": "all_mean"
+    },
+    {
+      "year": 2025.6,
+      "net": 7.0,
+      "se": 5.2,
+      "label": "Sarfraz '25 (T2V)",
+      "kind": "frontier"
+    },
+    {
+      "year": 2025.85,
+      "net": 32.8,
+      "se": 4.8,
+      "label": "Shi '25 (Veo 3.1 all)",
+      "kind": "all_mean"
+    },
+    {
+      "year": 2026.06,
+      "net": 14.1,
+      "se": 1.5,
+      "label": "Runway '26 (Gen-4.5)",
+      "kind": "frontier"
+    },
+    {
+      "year": 2026.25,
+      "net": 28.5,
+      "se": 2.2,
+      "label": "Davodi '26 (3-model avg)",
+      "kind": "all_mean"
+    },
+    {
+      "year": 2026.25,
+      "net": 22.0,
+      "se": 2.5,
+      "label": "Davodi '26 (Sora 2)",
+      "kind": "frontier"
+    },
+    {
+      "year": 2026.6,
+      "net": 37.5,
+      "se": 0.9,
+      "label": "RA-Bench '26 (9-model avg)",
+      "kind": "all_mean"
+    },
+    {
+      "year": 2026.6,
+      "net": 17.9,
+      "se": 1.2,
+      "label": "RA-Bench '26 (Seedance 2.0)",
+      "kind": "frontier"
+    },
+    {
+      "year": 2026.7,
+      "net": 28.6,
+      "se": 2.1,
+      "label": "DF26 '26 (7-model avg)",
+      "kind": "all_mean"
+    },
+    {
+      "year": 2026.7,
+      "net": 18.7,
+      "se": 4.2,
+      "label": "DF26 '26 (Hunyuan 1.5)",
+      "kind": "frontier"
+    },
+    {
+      "year": 2026.7,
+      "net": 9.6,
+      "se": 3.9,
+      "label": "DF26 '26 (Wan 2.2 I2V)",
+      "kind": "frontier"
+    },
+    {
+      "year": 2026.7,
+      "net": 1.2,
+      "se": 3.2,
+      "label": "DF26 '26 (LTX 2.3 I2V)",
+      "kind": "frontier_i2v"
+    }
+  ],
+  "video_price_floor": [
+    {
+      "date": "2025-07-17",
+      "per_second": 0.75,
+      "model": "Veo 3"
+    },
+    {
+      "date": "2025-07-31",
+      "per_second": 0.4,
+      "model": "Veo 3 Fast"
+    },
+    {
+      "date": "2025-09-08",
+      "per_second": 0.15,
+      "model": "Veo 3 Fast"
+    },
+    {
+      "date": "2025-10-15",
+      "per_second": 0.1,
+      "model": "Sora 2"
+    },
+    {
+      "date": "2026-03-31",
+      "per_second": 0.05,
+      "model": "Veo 3.1 Lite"
+    },
+    {
+      "date": "2026-08-15",
+      "per_second": 0.02,
+      "model": "Pruna P-Video, in a third-party list of official prices"
+    }
+  ],
+  "baselines_2026": {
+    "rsi_raw_favor_pct": 16.0,
+    "rsi_raw_oppose_pct": 64.0,
+    "rsi_never_pct": 30.0,
+    "ai_expert_positive_pct": 56.0,
+    "us_public_positive_pct": 17.0,
+    "china_race_priority_pct": 43.0,
+    "datacenter_local_oppose_pct": 65.0,
+    "datacenter_local_support_pct": 11.0,
+    "tipping_point_2024_shift_pp": 0.86,
+    "tipping_point_2020_shift_pp": 0.32
+  }
+}

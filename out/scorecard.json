@@ -1,0 +1,201 @@
+{
+  "n_draws": 1400,
+  "n_kept": 227,
+  "held_out_hits": 15,
+  "held_out_total": 16,
+  "undetectability_2pp": {
+    "unwarned_feed_curated": [
+      2026.863462925524,
+      2027.339088214459,
+      2027.7543542049227
+    ],
+    "warned_forensic_curated": [
+      2027.8009397934209,
+      2028.1950476857735,
+      2028.7510026704263
+    ],
+    "warned_forensic_raw": [
+      2028.4853980787175,
+      2029.0156041396704,
+      2029.6259483442889
+    ]
+  },
+  "benchmarks": [
+    {
+      "label": "Videos > 131k views (%)",
+      "key": "p_131k",
+      "obs_low": 0.17700000000000002,
+      "obs_high": 0.605,
+      "p5": 0.14094366672630826,
+      "p50": 0.3983404982915694,
+      "p95": 0.8914048201412934,
+      "hit": true,
+      "source": "TokStats 0.18% \u2013 TubeStats 0.61%"
+    },
+    {
+      "label": "Videos > 8.4M views (%)",
+      "key": "p_8m",
+      "obs_low": 0.0029,
+      "obs_high": 0.0116,
+      "p5": 0.00011951088820395154,
+      "p50": 0.002537046818468373,
+      "p95": 0.01502778837303649,
+      "hit": true,
+      "source": "TubeStats 0.0116%"
+    },
+    {
+      "label": "Mean views / ordinary video",
+      "key": "mean_views",
+      "obs_low": 2317.0,
+      "obs_high": 11256.0,
+      "p5": 2294.1379871126446,
+      "p50": 4692.362679412009,
+      "p95": 8483.878574580996,
+      "hit": true,
+      "source": "TokStats 2,317 \u2013 TubeStats 11,256"
+    },
+    {
+      "label": "Median views / ordinary video",
+      "key": "median_views",
+      "obs_low": 35.0,
+      "obs_high": 160.0,
+      "p5": 63.04346463879956,
+      "p50": 166.16191356007846,
+      "p95": 363.1181059007724,
+      "hit": true,
+      "source": "TubeStats 41 \u2013 TokStats 160"
+    },
+    {
+      "label": "View share in 10k+ videos (%)",
+      "key": "share_10k",
+      "obs_low": 90.0,
+      "obs_high": 97.0,
+      "p5": 72.38546068161895,
+      "p50": 87.69841926569953,
+      "p95": 95.8921151124983,
+      "hit": true,
+      "source": "McGrady et al. 93.6%"
+    },
+    {
+      "label": "Storm-1516 (175k X posts, views)",
+      "key": "storm_views",
+      "obs_low": 274000000.0,
+      "obs_high": 274000000.0,
+      "p5": 211956829.39856082,
+      "p50": 440109750.5625704,
+      "p95": 939581258.0187724,
+      "hit": true,
+      "source": "NewsGuard 2026: 274M views"
+    },
+    {
+      "label": "IRA Facebook (80k posts, US reach)",
+      "key": "ira_fb_people",
+      "obs_low": 126000000.0,
+      "obs_high": 126000000.0,
+      "p5": 54779918.75551595,
+      "p50": 76809290.67701216,
+      "p95": 98720992.64836782,
+      "hit": false,
+      "source": "US Congress testimony: 126M"
+    },
+    {
+      "label": "IRA Instagram (120k posts, US reach)",
+      "key": "ira_ig_people",
+      "obs_low": 20000000.0,
+      "obs_high": 20000000.0,
+      "p5": 12470924.442518078,
+      "p50": 24832665.048308156,
+      "p95": 31584064.80028858,
+      "hit": true,
+      "source": "Senate Intel Vol. 2: 20M"
+    },
+    {
+      "label": "Spamouflage cold bots (views/post)",
+      "key": "spamouflage_vpp",
+      "obs_low": 80.0,
+      "obs_high": 450.0,
+      "p5": 20.19059400258334,
+      "p50": 65.84651038608817,
+      "p95": 160.46795384914782,
+      "hit": true,
+      "source": "Google TAG / Graphika 2025-26"
+    },
+    {
+      "label": "Maldita AI TikTok ring (5.8k vids, views)",
+      "key": "maldita_views",
+      "obs_low": 89000000.0,
+      "obs_high": 89000000.0,
+      "p5": 38099486.63001058,
+      "p50": 78892415.00415461,
+      "p95": 178358851.47796565,
+      "hit": true,
+      "source": "Maldita.es Jan 2026: 89M views"
+    },
+    {
+      "label": "X Community Notes lifetime view loss (%)",
+      "key": "x_cn_lifetime_loss",
+      "obs_low": 5.5,
+      "obs_high": 5.5,
+      "p5": 2.018597797421298,
+      "p50": 8.780418460517382,
+      "p95": 20.500033713431904,
+      "hit": true,
+      "source": "Slaughter et al. 2025 PNAS: 5.5%"
+    },
+    {
+      "label": "X Community Notes 47h+ late loss (%)",
+      "key": "x_cn_late_loss",
+      "obs_low": 0.0,
+      "obs_high": 1.5,
+      "p5": 0.0,
+      "p50": 0.0,
+      "p95": 1.4968010756144443,
+      "hit": true,
+      "source": "Slaughter et al. 2025 PNAS: 0.1%"
+    },
+    {
+      "label": "IRA 2-yr US vote shift (pp)",
+      "key": "ira_shift_pp",
+      "obs_low": -1.0,
+      "obs_high": 1.0,
+      "p5": 0.0022292089693286454,
+      "p50": 0.010365196950011745,
+      "p95": 0.04278075692639051,
+      "hit": true,
+      "source": "Eady et al. 2023: -0.18 pp (null)"
+    },
+    {
+      "label": "Partisan TV 2.5 min/wk 4-yr shift (pp)",
+      "key": "fox_shift_pp",
+      "obs_low": 0.3,
+      "obs_high": 0.7,
+      "p5": 0.3980059361128808,
+      "p50": 1.0127537565175384,
+      "p95": 2.5004288406172366,
+      "hit": true,
+      "source": "Martin & Yurukoglu / DellaVigna"
+    },
+    {
+      "label": "Single ad/contact residual at 60d (pp)",
+      "key": "election_60d_pp",
+      "obs_low": -0.5,
+      "obs_high": 1.66,
+      "p5": 0.0036960362524567332,
+      "p50": 0.014849710613853635,
+      "p95": 0.07788725123364319,
+      "hit": true,
+      "source": "Kalla & Broockman 2018: 0.58 pp"
+    },
+    {
+      "label": "2026.5 warned raw T2V discrimination (pp)",
+      "key": "j_2026_warned_raw",
+      "obs_low": 14.0,
+      "obs_high": 26.0,
+      "p5": 22.90615282399326,
+      "p50": 27.440799066275613,
+      "p95": 31.61862012714621,
+      "hit": true,
+      "source": "RA-Bench Seedance 17.9 / Sora2 22.0"
+    }
+  ]
+}

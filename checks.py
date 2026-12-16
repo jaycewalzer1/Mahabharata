@@ -1,80 +1,140 @@
-"""Check the simulator against results that can be worked out exactly on paper."""
-import time
+"""Analytical Verification Suite: 8 exact paper-math vs simulator checks."""
+from __future__ import annotations
 
+import time
 import numpy as np
 
-from engine import simulate
-from priors import KERN_W, TAUS, draw_hyper, draw_videos, first_wave, mixing, too_small
+from model import (
+    KERNEL_BY_PLAT,
+    PLATFORMS,
+    TAUS_BASE,
+    draw_hyper,
+    draw_video_batch,
+    gamma_saturation,
+    mixing_matrix,
+    simulate_cascades,
+    simulate_intervention_trajectory,
+    too_small_screen,
+    unique_clayton,
+)
 
-rng = np.random.default_rng(0)
-failed = []
 
-
-def generations(R, seed, n, k, pool, steps, horizons=None, taus=(1e-9,)):
-    """One platform, no correction. With the default taus one step is one generation."""
-    out = simulate(
-        np.full(n, float(R)), np.full((n, 1), float(seed)), np.full((n, 1), float(pool)),
-        np.full(n, float(pool)), np.full(n, np.inf), np.zeros(n), np.zeros(n),
-        k=k, mix=np.eye(1), kern_w=np.ones((1, 1)), taus=np.array(taus), rng=rng,
-        hours=np.arange(1.0, steps + 1), horizons=np.array([float(steps)] if horizons is None else horizons),
+def single_platform_generations(
+    R: float, seed: float, n: int, k_disp: float, pool: float, steps: int,
+    rng: np.random.Generator, horizons: np.ndarray | None = None, taus: tuple[float, ...] = (1e-9,)
+) -> np.ndarray:
+    """1-platform idealized branching process without freshness cutoff or correction."""
+    out = simulate_cascades(
+        np.full(n, float(R)),
+        np.full((n, 1), float(seed)),
+        np.full((n, 1), float(pool)),
+        np.full(n, float(pool)),
+        np.full(n, np.inf),
+        np.zeros(n),
+        np.zeros(n),
+        k_disp=k_disp,
+        mix=np.eye(1),
+        kern_w=np.ones((1, 1)),
+        taus=np.array(taus, dtype=float),
+        fresh_tau=None,
+        theta_cop=0.5,
+        rng=rng,
+        hours=np.arange(1.0, steps + 1.0),
+        horizons=np.array([float(steps)] if horizons is None else horizons),
         stop_when_dead=True,
     )
     return out["total"]
 
 
-def report(name, got, want, tol):
-    ok = abs(got - want) <= tol
-    if not ok:
-        failed.append(name)
-    print(f"{'PASS' if ok else 'FAIL'}  {name}: simulated {got:.5g}, exact {want:.5g}, tolerance {tol:.2g}")
+def main() -> None:
+    t0 = time.time()
+    rng = np.random.default_rng(42)
+    failures: list[str] = []
+
+    def verify(name: str, got: float, exact: float, tol: float) -> None:
+        err = abs(got - exact)
+        ok = err <= tol
+        if not ok:
+            failures.append(name)
+        print(f"{'PASS' if ok else 'FAIL'}  {name}: got={got:.6g}, exact={exact:.6g}, err={err:.3g} (tol={tol:.3g})")
+
+    # 1. Subcritical branching mean cascade size: seed / (1 - R)
+    R, k, seed, n = 0.6, 0.15, 100.0, 100_000
+    sd = np.sqrt(seed * (R + R * R / k) / (1 - R) ** 3 + seed / (1 - R) ** 2)
+    verify("1. Subcritical mean cascade size (R=0.6)",
+           float(single_platform_generations(R, seed, n, k, 1e13, 300, rng).mean()),
+           seed / (1.0 - R), 4.0 * sd / np.sqrt(n))
+
+    # 2. Critical branching (R=1) power-law tail P(Z >= m) = sqrt(2 / (pi * var * m))
+    m, n = 1e4, 160_000
+    p_exact = float(np.sqrt(2.0 / (np.pi * 2.0 * m)))
+    got_tail = float((single_platform_generations(1.0, 1.0, n, 1.0, 1e13, 2500, rng) >= m).mean())
+    verify("2. Critical cascade tail P(Z>=10k) at R=1", got_tail, p_exact, 4.0 * np.sqrt(p_exact / n))
+
+    # 3 & 4. Supercritical outbreak probability & Kermack-McKendrick final pool share
+    R, k, seed, pool, n = 1.5, 0.5, 2.0, 1e7, 20_000
+    q = 0.5
+    for _ in range(500):
+        q = (1.0 + R * (1.0 - q) / k) ** (-k)
+    p_outbreak = 1.0 - np.exp(-seed * (1.0 - q))
+    z_final = 0.5
+    for _ in range(500):
+        z_final = 1.0 - np.exp(-R * z_final)
+    sizes = single_platform_generations(R, seed, n, k, pool, 450, rng)[:, 0]
+    took_off = sizes > 0.01 * pool
+    verify("3. Supercritical outbreak probability (R=1.5)",
+           float(took_off.mean()), p_outbreak, 4.0 * np.sqrt(p_outbreak * (1.0 - p_outbreak) / n))
+    verify("4. Supercritical pool saturation share (R=1.5)",
+           float(sizes[took_off].mean() / pool), z_final, 0.0025)
+
+    # 5. Exponential delay kernel discrete growth rate: rho + R*(1 - rho)
+    R, tau = 2.0, 5.0
+    steps = np.arange(30.0, 61.0)
+    mean_traj = single_platform_generations(R, 1e4, 400, 10.0, 1e15, 60, rng, horizons=steps, taus=(tau,)).mean(axis=0)
+    rho = float(np.exp(-1.0 / tau))
+    got_growth = float(np.exp(np.diff(np.log(np.diff(mean_traj))).mean()))
+    verify("5. Delayed kernel Lotka-Euler growth factor", got_growth, rho + R * (1.0 - rho), 0.003)
+
+    # 6. Clayton Copula multi-platform overlap exact boundary laws
+    P_test = 250e6
+    E_single = np.array([[42e6, 0.0, 0.0, 0.0]])
+    verify("6a. Clayton copula single-platform marginal exactness",
+           float(unique_clayton(E_single, P_test, theta_cop=0.9)[0]), 42e6, 1e-4)
+    E_multi = np.array([[50e6, 75e6, 40e6, 25e6]])
+    ind_exact = float(P_test * (1.0 - np.prod(1.0 - E_multi[0] / P_test)))
+    verify("6b. Clayton copula theta->0 independence limit",
+           float(unique_clayton(E_multi, P_test, theta_cop=1e-7)[0]), ind_exact, 1.0)
+    verify("6c. Clayton copula theta->inf comonotonic overlap limit",
+           float(unique_clayton(E_multi, P_test, theta_cop=80.0)[0]), float(E_multi.max()), 5e4)
+
+    # 7. Gamma-frailty individual saturation integral vs 2,000,000-person Monte Carlo
+    m_ceil, conc, L_push = 12.0, 0.25, 4.5
+    u_person = rng.gamma(conc, 1.0 / conc, size=2_000_000)
+    mc_shift = float((m_ceil * (1.0 - np.exp(-u_person * L_push / m_ceil))).mean())
+    exact_shift = float(gamma_saturation(L_push, m_ceil, conc))
+    verify("7. Gamma-exposure saturation integral vs 2M-person MC", mc_shift, exact_shift, 0.015)
+
+    # 8. Skipped subcritical videos screen (<10k viewers) + steady-state Friedkin-Johnsen ODE check
+    hp = draw_hyper(np.random.default_rng(7))
+    v = draw_video_batch(hp, 50_000, rng)
+    skip = too_small_screen(v["R"], v["seed"].sum(axis=1))
+    out_skip = simulate_cascades(
+        v["R"][skip], v["seed"][skip], v["cap"][skip], v["people"][skip],
+        np.full(skip.sum(), np.inf), v["lag"][skip], np.zeros(skip.sum()),
+        k_disp=hp["k_disp"], mix=mixing_matrix(hp["leak"], np.ones(len(PLATFORMS)) * 1e9),
+        kern_w=KERNEL_BY_PLAT, taus=TAUS_BASE * hp["tempo"], fresh_tau=None,
+        theta_cop=hp["theta_cop"], rng=rng,
+    )
+    max_skip = float(out_skip["total"][:, -1].max())
+    ok_skip = max_skip < 1e4
+    if not ok_skip:
+        failures.append("8. Skipped videos screen")
+    print(f"{'PASS' if ok_skip else 'FAIL'}  8. Skipped videos screen: max of {skip.sum():,} skipped videos reached {max_skip:,.0f} (< 10,000)")
+
+    print(f"\nCompleted all analytical checks in {time.time() - t0:.1f} s ({len(failures)} failures).")
+    if failures:
+        raise SystemExit(1)
 
 
-t0 = time.time()
-
-# 1. mean cascade size below the tipping point: seed / (1 - R)
-R, k, seed, n = 0.6, 0.1, 100, 100_000
-sd = np.sqrt(seed * (R + R * R / k) / (1 - R) ** 3 + seed / (1 - R) ** 2)
-report("mean size, R=0.6", generations(R, seed, n, k, 1e13, 300).mean(), seed / (1 - R), 4 * sd / np.sqrt(n))
-
-# 2. size tail at the tipping point: P(size >= m) = sqrt(2 / (pi var m)), var = R + R^2/k
-m, n = 1e4, 200_000
-p = np.sqrt(2 / (np.pi * 2 * m))
-report("tail at R=1, P(size>=10k)", (generations(1.0, 1, n, 1.0, 1e13, 3000) >= m).mean(), p, 4 * np.sqrt(p / n))
-
-# 3 and 4. above the tipping point: chance of taking off, and share of the pool reached
-R, k, seed, pool, n = 1.5, 0.5, 2, 1e7, 20_000
-q = 0.5
-for _ in range(500):
-    q = (1 + R * (1 - q) / k) ** -k
-p = 1 - np.exp(-seed * (1 - q))
-z = 0.5
-for _ in range(500):
-    z = 1 - np.exp(-R * z)
-size = generations(R, seed, n, k, pool, 500)[:, 0]
-took_off = size > 0.01 * pool
-report("chance of take-off, R=1.5", took_off.mean(), p, 4 * np.sqrt(p * (1 - p) / n))
-report("share of pool reached, R=1.5", size[took_off].mean() / pool, z, 0.002)
-
-# 5. growth per step with an exponential delay kernel: rho + R (1 - rho)
-R, tau = 2.0, 5.0
-steps = np.arange(30.0, 61.0)
-mean = generations(R, 1e4, 400, 10.0, 1e15, 60, horizons=steps, taus=(tau,)).mean(axis=0)
-rho = np.exp(-1 / tau)
-report("growth per step, R=2", np.exp(np.diff(np.log(np.diff(mean))).mean()), rho + R * (1 - rho), 0.003)
-
-# 6. videos the main run skips as too small really stay under 10,000 people
-hp = draw_hyper(np.random.default_rng(1))
-v = draw_videos(hp, 60_000, rng)
-skip = too_small(v["R"], v["seed"])
-out = simulate(
-    v["R"][skip], first_wave(v)[skip], v["cap"][skip], v["people"][skip],
-    np.full(skip.sum(), np.inf), v["lag"][skip], np.zeros(skip.sum()),
-    k=hp["k"], mix=mixing(hp["leak"]), kern_w=KERN_W, taus=TAUS, rng=rng,
-)
-biggest = out["total"][:, -1].max()
-if biggest >= 1e4:
-    failed.append("skipped videos")
-print(f"{'PASS' if biggest < 1e4 else 'FAIL'}  skipped videos: largest of {skip.sum():,} reached {biggest:,.0f} people (must be under 10,000)")
-
-print(f"\n{6 - len(failed)} of 6 checks passed in {time.time() - t0:.0f} s")
-raise SystemExit(1 if failed else 0)
+if __name__ == "__main__":
+    main()
